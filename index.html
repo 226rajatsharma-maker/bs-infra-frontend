@@ -1,973 +1,179 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta http-equiv="x-dns-prefetch-control" content="off"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>BS Infra — Management System</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"><style>:root{--g:#1D9E75;--b:#185FA5;--am:#BA7517;--r:#E24B4A;--pu:#533AB7;--wa:#25D366;--em:#c0392b;--bg:#eef2f7;--card:#fff;--bd:#e0e0e0;--tx:#1a1a1a;--tx2:#6b7280;--rad:10px;--radl:14px}*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}.hdr{background:linear-gradient(135deg,#1D9E75,#185FA5);border-bottom:none;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(29,158,117,.3)}.logo-ic{width:40px;height:40px;background:rgba(255,255,255,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;backdrop-filter:blur(4px)}.logo{display:flex;align-items:center;gap:12px}.nav-wrap{background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:65px;z-index:190;display:flex;align-items:center;box-shadow:0 1px 4px rgba(0,0,0,.05)}.nav{will-change:scroll-position;flex:1;padding:8px 4px;overflow-x:auto;display:flex;gap:5px;flex-wrap:nowrap;scrollbar-width:none;scroll-behavior:smooth}.nav::-webkit-scrollbar{display:none}.nav-arr{background:var(--card);border:none;padding:8px 10px;cursor:pointer;color:var(--tx2);font-size:16px;flex-shrink:0}.nav-arr:hover{color:var(--b)}.nb{padding:7px 13px;border:1.5px solid var(--bd);border-radius:20px;background:#fff;color:var(--tx2);font-size:12px;cursor:pointer;white-space:nowrap;font-weight:500;transition:all .15s;flex-shrink:0}.nb.act{background:var(--b);color:#fff;border-color:var(--b);box-shadow:0 2px 8px rgba(24,95,165,.3)}.content{max-width:780px;margin:0 auto;padding:16px}.sec{display:none;content-visibility:auto}.sec.vis{display:block}.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--radl);padding:16px 18px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}.card-people{background:linear-gradient(135deg,#f0f7ff,#e8f0fb);border:1.5px solid #c5daf5}.card-order{background:linear-gradient(135deg,#fff8ee,#fef3e2);border:1.5px solid #fcd68a}.card-store{background:linear-gradient(135deg,#f0fdf7,#e8f8f2);border:1.5px solid #a8dfc0}.ct{font-size:14px;font-weight:700;color:var(--tx);margin-bottom:12px;display:flex;align-items:center;gap:7px}.ct-people{background:linear-gradient(135deg,#185FA5,#2980d4);color:#fff;border-radius:var(--radl);padding:14px 16px;margin:-16px -18px 16px -18px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}.ct-order{background:linear-gradient(135deg,#BA7517,#e6931a);color:#fff;border-radius:var(--radl);padding:14px 16px;margin:-16px -18px 16px -18px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}.ct-store{background:linear-gradient(135deg,#1D9E75,#22c78a);color:#fff;border-radius:var(--radl);padding:14px 16px;margin:-16px -18px 16px -18px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}.fg{display:flex;flex-direction:column;gap:3px;margin-bottom:10px}.fg label{font-size:11px;color:var(--tx2);font-weight:600;text-transform:uppercase;letter-spacing:.03em}.fg input,.fg select,.fg textarea{width:100%;padding:8px 11px;border:1.5px solid var(--bd);border-radius:var(--rad);background:#fff;color:var(--tx);font-size:13px;font-family:inherit;transition:border .15s}.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--b)}.fg textarea{resize:vertical;min-height:65px}.fg input[readonly]{background:#f8f9fa}.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.r4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.bg{width:100%;padding:10px;background:var(--g);color:#fff;border:none;border-radius:var(--rad);font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 8px rgba(29,158,117,.3)}.bwa{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px;background:var(--wa);color:#fff;border:none;border-radius:var(--rad);font-size:13px;font-weight:700;cursor:pointer;width:100%;margin-top:8px;text-decoration:none;box-shadow:0 2px 8px rgba(37,211,102,.25)}.bem{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px;background:var(--em);color:#fff;border:none;border-radius:var(--rad);font-size:13px;font-weight:700;cursor:pointer;width:100%;text-decoration:none}.bsm{padding:5px 10px;border-radius:6px;font-size:12px;cursor:pointer;border:1px solid;font-weight:500}.bg-btn{background:#e8f8f2;color:#0e7a57;border-color:#a8dfc0}.bb-btn{background:#e8f0fb;color:var(--b);border-color:#b8d0f0}.br-btn{background:#fff0f0;color:#c0392b;border-color:#f5c6c6}.bw-btn{background:#e8f8f0;color:#0e7a57;border-color:#a8dfc0}.mrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.met{background:linear-gradient(135deg,#f8f9fa,#fff);border:1px solid var(--bd);border-radius:var(--rad);padding:12px 10px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.04)}.mv{font-size:20px;font-weight:700}.ml{font-size:10px;color:var(--tx2);margin-top:2px}.bdg{display:inline-flex;align-items:center;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700}.bg-g{background:#e8f8f2;color:#0e7a57}.bg-am{background:#fef3e2;color:#7d5200}.bg-r{background:#fde8e8;color:#c0392b}.bg-b{background:#e8f0fb;color:var(--b)}.bg-pu{background:#eeecfd;color:var(--pu)}.bg-gray{background:#f0f0f0;color:#444}.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;padding:8px 9px;border-bottom:2px solid var(--bd);color:var(--tx2);font-weight:700;font-size:11px;background:linear-gradient(135deg,#f8f9fa,#f0f2f5);white-space:nowrap}td{padding:8px 9px;border-bottom:1px solid #f5f5f5;color:var(--tx);vertical-align:middle}tr:hover td{background:#f8fbff}tr:last-child td{border-bottom:none}.tbar{display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap}.tb{padding:5px 12px;border:1.5px solid var(--bd);border-radius:20px;background:#fff;color:var(--tx2);font-size:12px;cursor:pointer;font-weight:500}.tb.act{background:var(--pu);color:#fff;border-color:var(--pu)}.dtb{padding:5px 12px;border:1.5px solid var(--bd);border-radius:20px;background:#fff;color:var(--tx2);font-size:12px;cursor:pointer;white-space:nowrap;font-weight:500}.dtb.act{background:var(--b);color:#fff;border-color:var(--b)}.pv{border-radius:var(--rad);padding:12px;margin-top:10px;font-size:12px;line-height:1.8;white-space:pre-wrap;word-break:break-word}.po-pv{background:#e8f0fb;border:1px solid #b8d0f0;color:#1a2a4a}.wa-pv{background:#e8f8f0;border:1px solid #a8dfc0;color:#0d3a24}.em-pv{background:#fef9e7;border:1px solid #f9ca74;color:#7d5200}.al{border-radius:var(--rad);padding:9px 13px;margin-bottom:7px;font-size:12px;display:flex;align-items:center;gap:7px}.al-am{background:#fef3e2;border:1px solid #fcd68a;color:#7d5200}.al-r{background:#fde8e8;border:1px solid #f5a8a8;color:#c0392b}.al-g{background:#e8f8f2;border:1px solid #a8dfc0;color:#0e7a57}.ib-g{background:#e8f8f2;border:1px solid #a8dfc0;color:#0e7a57;border-radius:var(--rad);padding:10px 13px;margin-bottom:12px;font-size:12px;display:flex;align-items:flex-start;gap:7px}.ib-b{background:#e8f0fb;border:1px solid #b8d0f0;color:#0c447c;border-radius:var(--rad);padding:10px 13px;margin-bottom:12px;font-size:12px;display:flex;align-items:flex-start;gap:7px}.pbar{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #f5f5f5}.pbar:last-child{border-bottom:none}.pbb{flex:1;background:#f0f0f0;border-radius:20px;height:7px;overflow:hidden}.pbf{height:7px;border-radius:20px}.sl{font-size:11px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 7px}.inv-box{background:#fff;border:2px solid var(--bd);border-radius:var(--radl);padding:20px;margin-top:10px}.sum-card{background:linear-gradient(135deg,#1D9E75,#185FA5);border-radius:var(--radl);padding:16px;color:#fff;margin-bottom:12px;box-shadow:0 4px 16px rgba(29,158,117,.3)}.toast{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;padding:11px 22px;border-radius:24px;font-size:13px;font-weight:600;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,.2);max-width:90vw;text-align:center}.es{text-align:center;padding:20px;color:var(--tx2);font-size:13px}.sec-banner{border-radius:var(--radl);padding:16px 18px;margin-bottom:12px;display:flex;align-items:center;gap:12px;color:#fff}.banner-people{background:linear-gradient(135deg,#185FA5,#2980d4);box-shadow:0 4px 16px rgba(24,95,165,.3)}.banner-order{background:linear-gradient(135deg,#BA7517,#e6931a);box-shadow:0 4px 16px rgba(186,117,23,.3)}.banner-store{background:linear-gradient(135deg,#1D9E75,#22c78a);box-shadow:0 4px 16px rgba(29,158,117,.3)}.banner-icon{width:48px;height:48px;background:rgba(255,255,255,.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}.banner-title{font-size:18px;font-weight:800}.banner-sub{font-size:12px;opacity:.85;margin-top:2px}@media(max-width:600px){.r2,.r3,.r4,.mrow{grid-template-columns:1fr 1fr}}.admin-panel{position:fixed;bottom:80px;right:16px;z-index:500}.admin-fab{width:44px;height:44px;background:linear-gradient(135deg,#533AB7,#7c5cbf);border:none;border-radius:50%;color:#fff;font-size:18px;cursor:pointer;box-shadow:0 4px 12px rgba(83,58,183,.4);display:flex;align-items:center;justify-content:center}.admin-box{display:none;position:fixed;bottom:136px;right:16px;background:#fff;border:1px solid #e0e0e0;border-radius:14px;padding:16px;width:280px;box-shadow:0 8px 24px rgba(0,0,0,.15);z-index:500}.admin-box h3{font-size:14px;font-weight:700;margin-bottom:12px;color:#1a1a1a}.sec{contain:layout style}table{contain:layout}.tw{will-change:scroll-position}</style></head><body><!-- ADMIN PANEL FAB --><div class="admin-panel"><div class="admin-box" id="admin-box"><h3><i class="ti ti-settings" style="color:var(--pu)"></i> Admin Panel</h3><div style="font-size:12px;color:var(--tx2);margin-bottom:10px">Clients manage karo aur subscription set karo</div><div style="display:flex;flex-direction:column;gap:8px" id="client-list-admin"></div><div style="margin-top:12px;padding-top:12px;border-top:1pxsolid#f0f0f0"><div style="font-size:11px;font-weight:700;color:var(--tx2);text-transform:uppercase;margin-bottom:8px">New Client Add</div><div style="display:flex;flex-direction:column;gap:6px"><input id="adm-user" placeholder="Username" style="padding:7px10px;border:1.5pxsolid#e0e0e0;border-radius:8px;font-size:13px;width:100%"><input id="adm-pass" placeholder="Password" style="padding:7px10px;border:1.5pxsolid#e0e0e0;border-radius:8px;font-size:13px;width:100%"><input id="adm-name" placeholder="Company Name" style="padding:7px10px;border:1.5pxsolid#e0e0e0;border-radius:8px;font-size:13px;width:100%"><input id="adm-exp" type="date" style="padding:7px10px;border:1.5pxsolid#e0e0e0;border-radius:8px;font-size:13px;width:100%"><button onclick="addClient()" style="padding:8px;background:var(--pu);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer">Add Client</button></div></div><button onclick="doLogout()" style="width:100%;margin-top:12px;padding:8px;background:#fde8e8;color:#c0392b;border:1pxsolid#f5a8a8;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer"><i class="ti ti-logout"></i> Logout</button></div><button class="admin-fab" id="admin-fab" onclick="toggleAdmin()" title="Admin Panel" style="display:flex"><i class="ti ti-settings"></i></button></div><div class="hdr"><div class="logo"><div class="logo-ic"><i class="ti ti-building-factory-2"></i></div><div><div style="font-size:17px;font-weight:800;color:#fff">BS Infra</div><div style="font-size:11px;color:rgba(255,255,255,.8)">Complete Management System v5</div></div></div><div style="text-align:right"><div style="font-size:11px;color:rgba(255,255,255,.8)" id="hdr-date"></div><div style="font-size:11px;color:#fff;font-weight:700;opacity:.9">Live System</div></div></div><div style="background:#1D9E75;padding:4px20px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.9)"><div id="save-indicator" style="transition:opacity.5s">Auto-save active</div><div style="display:flex;gap:8px"><button onclick="saveData();showSaveToast('Saved!')" style="background:rgba(255,255,255,.2);border:none;color:#fff;padding:3px10px;border-radius:10px;font-size:11px;cursor:pointer;font-weight:600"><i class="ti ti-device-floppy"></i> Save</button><button onclick="exportBackup()" style="background:rgba(255,255,255,.2);border:none;color:#fff;padding:3px10px;border-radius:10px;font-size:11px;cursor:pointer;font-weight:600"><i class="ti ti-download"></i> Backup</button><button onclick="importBackup()" style="background:rgba(255,255,255,.2);border:none;color:#fff;padding:3px10px;border-radius:10px;font-size:11px;cursor:pointer;font-weight:600"><i class="ti ti-upload"></i> Import</button></div></div><div class="nav-wrap"><button class="nav-arr" onclick="document.getElementById('mnav').scrollBy({left:-150,behavior:'smooth'})"><i class="ti ti-chevron-left"></i></button><div class="nav" id="mnav"><button class="nb act" onclick="goTo('people',this)"><i class="ti ti-users"></i> People</button><button class="nb" onclick="goTo('order',this)"><i class="ti ti-truck-delivery"></i> Orders/PO</button><button class="nb" onclick="goTo('store',this)"><i class="ti ti-building-warehouse"></i> Store</button><button class="nb" onclick="goTo('site',this)"><i class="ti ti-map-pin"></i> Site</button><button class="nb" onclick="goTo('invoice',this)"><i class="ti ti-file-invoice"></i> Invoice</button><button class="nb" onclick="goTo('salary',this)"><i class="ti ti-wallet"></i> Salary</button><button class="nb" onclick="goTo('expense',this)"><i class="ti ti-receipt"></i> Expense</button><button class="nb" onclick="goTo('project',this)"><i class="ti ti-calendar"></i> Projects</button><button class="nb" onclick="goTo('vehicle',this)"><i class="ti ti-truck"></i> Vehicle</button><button class="nb" onclick="goTo('payment',this)"><i class="ti ti-cash"></i> Payments</button><button class="nb" onclick="goTo('sub',this)"><i class="ti ti-users-group"></i> Subcontractor</button><button class="nb" onclick="goTo('wa',this)"><i class="ti ti-brand-whatsapp"></i> WhatsApp</button><button class="nb" onclick="goTo('sup',this)"><i class="ti ti-clipboard-list"></i> Supervisor</button><button class="nb" onclick="goTo('runbill',this)"><i class="ti ti-file-dollar"></i> Running Bill</button><button class="nb" onclick="goTo('labour',this)"><i class="ti ti-id-badge"></i> Labour Register</button><button class="nb" onclick="goTo('matrecon',this)"><i class="ti ti-scale"></i> Material Recon</button><button class="nb" onclick="goTo('checklist',this)"><i class="ti ti-checklist"></i> Checklist</button><button class="nb" onclick="goTo('boss',this)"><i class="ti ti-chart-bar"></i> Boss</button></div><button class="nav-arr" onclick="document.getElementById('mnav').scrollBy({left:150,behavior:'smooth'})"><i class="ti ti-chevron-right"></i></button></div><div class="content"><!-- PEOPLE --><div class="sec vis" id="sec-people"><div class="sec-banner banner-people"><div class="banner-icon"><i class="ti ti-users"></i></div><div><div class="banner-title">People Directory</div><div class="banner-sub">Supervisors, Workers, Suppliers, Clients sab ek jagah</div></div></div><div class="card card-people"><div class="ct"><i class="ti ti-user-plus" style="color:var(--b)"></i> Add Person</div><div class="r2"><div class="fg"><label>Full Name</label><input id="p-name" placeholder="e.g. Ramesh Kumar"></div><div class="fg"><label>Mobile (91XXXXXXXXXX)</label><input type="tel" id="p-mobile" placeholder="91XXXXXXXXXX"></div></div><div class="r2"><div class="fg"><label>Email (optional)</label><input type="email" id="p-email" placeholder="email@example.com"></div><div class="fg"><label>Role</label><select id="p-role"><option value="boss">Boss / Owner</option><option value="site_incharge">Site Incharge</option><option value="site_engineer">Site Engineer</option><option value="supervisor">Supervisor</option><option value="worker">Worker / Mazdoor</option><option value="driver">Driver</option><option value="storekeeper">Storekeeper</option><option value="supplier">Supplier</option><option value="client">Client</option></select></div></div><div class="r3"><div class="fg"><label>Department</label><select id="p-dept"><option>LT/HT Line</option><option>Water Pipeline</option><option>Sewer Line</option><option>Gas Pipeline</option><option>Crusher</option><option>Store</option><option>Management</option></select></div><div class="fg"><label>Daily Wage (Rs.)</label><input type="number" id="p-wage" placeholder="500" min="0"></div><div class="fg"><label>Join Date</label><input type="date" id="p-join"></div></div><button class="bg" onclick="addPerson()"><i class="ti ti-plus"></i> Add Person</button></div><div class="card"><div class="ct"><i class="ti ti-address-book" style="color:var(--pu)"></i> Directory</div><div class="tbar" id="pf-bar"><button class="tb act" onclick="fppl('all',this)">All</button><button class="tb" onclick="fppl('boss',this)">Boss</button><button class="tb" onclick="fppl('site_incharge',this)">Site Incharge</button><button class="tb" onclick="fppl('site_engineer',this)">Site Engineer</button><button class="tb" onclick="fppl('supervisor',this)">Supervisor</button><button class="tb" onclick="fppl('worker',this)">Worker</button><button class="tb" onclick="fppl('driver',this)">Driver</button><button class="tb" onclick="fppl('supplier',this)">Supplier</button><button class="tb" onclick="fppl('client',this)">Client</button></div><div id="ppl-list"><div class="es">Koi log nahi -- add karo</div></div></div></div><!-- ORDERS --><div class="sec" id="sec-order"><div class="sec-banner banner-order"><div class="banner-icon"><i class="ti ti-truck-delivery"></i></div><div><div class="banner-title">Orders & Purchase Order</div><div class="banner-sub">Supplier ko order karo, PO WhatsApp/Email pe bhejo</div></div></div><div class="card card-order"><div class="ct"><i class="ti ti-truck-delivery" style="color:var(--b)"></i> Purchase Order</div><div class="r2"><div class="fg"><label>Supplier</label><select id="o-sup"><option value="">-- Select --</option></select></div><div class="fg"><label>Order Date</label><input type="date" id="o-date"></div></div><div class="r2"><div class="fg"><label>Material</label><select id="o-mat"></select></div><div class="fg"><label>Custom Name (if Other)</label><input id="o-custom" placeholder="Material naam"></div></div><div class="r3"><div class="fg"><label>Quantity</label><input type="number" id="o-qty" placeholder="0" min="0"></div><div class="fg"><label>Unit</label><select id="o-unit"><option>Nos</option><option>Meter</option><option>Kg</option><option>MT</option><option>Liter</option><option>Bag</option><option>Set</option><option>Pair</option></select></div><div class="fg"><label>Rate (Rs.)</label><input type="number" id="o-rate" placeholder="0" min="0"></div></div><div class="r2"><div class="fg"><label>Expected Delivery</label><input type="date" id="o-del"></div><div class="fg"><label>Department</label><select id="o-dept"><option>LT/HT Line</option><option>Water Pipeline</option><option>Sewer Line</option><option>Gas Pipeline</option><option>Crusher</option></select></div></div><div class="fg"><label>Special Instructions</label><input id="o-notes" placeholder="e.g. ISI marked chahiye"></div><button class="bg" onclick="placeOrder()" style="margin-bottom:8px"><i class="ti ti-plus"></i> Order Place Karo</button><div class="r2"><button class="bwa" style="margin:0" onclick="sendPO('wa')"><i class="ti ti-brand-whatsapp"></i> WhatsApp PO</button><button class="bem" style="margin:0" onclick="sendPO('email')"><i class="ti ti-mail"></i> Email PO</button></div><div id="po-prev" style="display:none;margin-top:10px"><div class="sl">PO Preview</div><div class="pv po-pv" id="po-txt"></div><div class="r2" style="margin-top:8px"><a id="po-wa-l" href="#" target="_blank" style="display:none;text-decoration:none"><button class="bwa" style="margin:0"><i class="ti ti-brand-whatsapp"></i> WhatsApp Open</button></a><a id="po-em-l" href="#" target="_blank" style="display:none;text-decoration:none"><button class="bem" style="margin:0;width:100%"><i class="ti ti-mail"></i> Email Open</button></a></div></div></div><div class="card"><div class="ct"><i class="ti ti-list" style="color:var(--pu)"></i> Orders List</div><div class="tbar"><button class="tb act" onclick="fOrds('all',this)">All</button><button class="tb" onclick="fOrds('Pending',this)">Pending</button><button class="tb" onclick="fOrds('Received',this)">Received</button></div><div class="tw"><table><thead><tr><th>ID</th><th>Material</th><th>Supplier</th><th>Qty</th><th>Dept</th><th>Delivery</th><th>Status</th><th>Action</th></tr></thead><tbody id="ord-tb"><tr><td colspan="8" class="es">Koi order nahi</td></tr></tbody></table></div></div></div><!-- STORE --><div class="sec" id="sec-store"><div class="sec-banner banner-store"><div class="banner-icon"><i class="ti ti-building-warehouse"></i></div><div><div class="banner-title">Store Inventory</div><div class="banner-sub">Opening stock, material in/out, aur kaun le gaya -- sab track karo</div></div></div><div class="card card-store"><div class="ct"><i class="ti ti-package-import" style="color:var(--g)"></i> Opening Stock</div><div class="ib-g"><i class="ti ti-info-circle"></i> Store mein pehle se jo saaman rakha hai uski entry ek baar karo.</div><div class="r2"><div class="fg"><label>Material</label><select id="os-mat"></select></div><div class="fg"><label>Custom Name (if Other)</label><input id="os-custom" placeholder="Material naam"></div></div><div class="r3"><div class="fg"><label>Quantity</label><input type="number" id="os-qty" placeholder="0" min="0"></div><div class="fg"><label>Unit</label><select id="os-unit"><option>Nos</option><option>Meter</option><option>Kg</option><option>MT</option><option>Liter</option><option>Bag</option><option>Set</option><option>Pair</option></select></div><div class="fg"><label>Department</label><select id="os-dept"><option>LT/HT Line</option><option>Water Pipeline</option><option>Sewer Line</option><option>Gas Pipeline</option><option>Crusher</option></select></div></div><div class="fg"><label>Note (optional)</label><input id="os-note" placeholder="e.g. Purana stock 2024"></div><button class="bg" onclick="addOS()"><i class="ti ti-plus"></i> Stock Add Karo</button></div><div class="card"><div class="ct"><i class="ti ti-building-warehouse" style="color:var(--am)"></i> Store Inventory</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px"><div style="background:linear-gradient(135deg,#185FA5,#2980d4);border-radius:var(--rad);padding:12px;text-align:center;color:#fff"><div style="font-size:22px;font-weight:800" id="sm-t">0</div><div style="font-size:10px;opacity:.85;margin-top:2px">Total Items</div></div><div style="background:linear-gradient(135deg,#1D9E75,#22c78a);border-radius:var(--rad);padding:12px;text-align:center;color:#fff"><div style="font-size:22px;font-weight:800" id="sm-ok">0</div><div style="font-size:10px;opacity:.85;margin-top:2px">OK Stock</div></div><div style="background:linear-gradient(135deg,#BA7517,#e6931a);border-radius:var(--rad);padding:12px;text-align:center;color:#fff"><div style="font-size:22px;font-weight:800" id="sm-lw">0</div><div style="font-size:10px;opacity:.85;margin-top:2px">Low Stock</div></div><div style="background:linear-gradient(135deg,#E24B4A,#e86160);border-radius:var(--rad);padding:12px;text-align:center;color:#fff"><div style="font-size:22px;font-weight:800" id="sm-ou">0</div><div style="font-size:10px;opacity:.85;margin-top:2px">Out of Stock</div></div></div><div id="store-alerts"></div><div class="tw"><table><thead><tr><th>Material</th><th>Dept</th><th>Source</th><th>Total In</th><th>Dispatched</th><th>Balance</th><th>Status</th><th>History</th></tr></thead><tbody id="store-tb"><tr><td colspan="8" class="es">Store khali</td></tr></tbody></table></div></div><div class="card"><div class="ct"><i class="ti ti-history" style="color:var(--pu)"></i> Material Movement -- Kaun Le Gaya</div><div class="tbar"><button class="tb act" onclick="fMov('all',this)">All</button><button class="tb" onclick="fMov('in',this)">IN (Aaya)</button><button class="tb" onclick="fMov('out',this)">OUT (Gaya)</button></div><div class="fg"><label>Material Filter</label><select id="mov-filter" onchange="fMovMat()"><option value="">-- All Materials --</option></select></div><div class="tw"><table><thead><tr><th>Date</th><th>Material</th><th>Type</th><th>Qty</th><th>By / From</th><th>Location</th><th>Balance</th></tr></thead><tbody id="mov-tb"><tr><td colspan="7" class="es">Koi movement nahi</td></tr></tbody></table></div></div></div><!-- SITE --><div class="sec" id="sec-site"><div class="sec-banner" style="background:linear-gradient(135deg,#e74c3c,#c0392b);box-shadow:04px16pxrgba(231,76,60,.3)"><div class="banner-icon"><i class="ti ti-map-pin"></i></div><div><div class="banner-title">Site Dispatch</div><div class="banner-sub">Store se material site pe bhejo, driver ko track karo</div></div></div><div class="ct"><i class="ti ti-map-pin" style="color:var(--g)"></i> Site pe Bhejo</div><div class="r2"><div class="fg"><label>Material (Store se)</label><select id="d-mat" onchange="showAvail()"><option value="">-- Select --</option></select></div><div class="fg"><label>Available in Store</label><input id="d-avail" readonly></div></div><div class="r2"><div class="fg"><label>Site Location</label><input id="d-loc" placeholder="e.g. Sector 4, NH-12"></div><div class="fg"><label>Quantity</label><input type="number" id="d-qty" placeholder="0" min="0"></div></div><div class="r2"><div class="fg"><label>Driver / Person</label><select id="d-drv"><option value="">-- Select --</option></select></div><div class="fg"><label>Date</label><input type="date" id="d-date"></div></div><button class="bg" style="margin-bottom:8px" onclick="doDispatch()"><i class="ti ti-send"></i> Dispatch Karo</button><button class="bwa" onclick="dispWA()"><i class="ti ti-brand-whatsapp"></i> Driver ko WhatsApp karo</button><div id="d-wa-d" style="display:none;margin-top:10px"><div class="pv wa-pv" id="d-wa-t"></div><a id="d-wa-l" href="#" target="_blank" style="text-decoration:none"><button class="bwa" style="margin-top:7px"><i class="ti ti-brand-whatsapp"></i> Open WhatsApp</button></a></div></div><div class="card"><div class="ct"><i class="ti ti-list-details" style="color:var(--pu)"></i> Dispatch History</div><div class="tw"><table><thead><tr><th>Material</th><th>Location</th><th>Qty</th><th>Dept</th><th>Driver</th><th>Date</th></tr></thead><tbody id="disp-tb"><tr><td colspan="6" class="es">Koi dispatch nahi</td></tr></tbody></table></div></div></div><!-- INVOICE --><div class="sec" id="sec-invoice"><div class="sec-banner" style="background:linear-gradient(135deg,#533AB7,#7c5cbf);box-shadow:04px16pxrgba(83,58,183,.3)"><div class="banner-icon"><i class="ti ti-file-invoice"></i></div><div><div class="banner-title">Invoice</div><div class="banner-sub">GST invoice banao, client ko WhatsApp ya Email karo</div></div></div><div class="ct"><i class="ti ti-file-invoice" style="color:var(--pu)"></i> Invoice Banao</div><div class="r2"><div class="fg"><label>Client</label><select id="inv-cl"><option value="">-- Select --</option></select></div><div class="fg"><label>Invoice Date</label><input type="date" id="inv-date"></div></div><div class="r2"><div class="fg"><label>Project</label><input id="inv-proj" placeholder="e.g. LT Line Sector 4"></div><div class="fg"><label>Work Period</label><input id="inv-per" placeholder="e.g. May 1-31, 2025"></div></div><div class="sl">Line Items</div><div id="inv-items"><div class="r3 inv-row" style="margin-bottom:8px"><div class="fg"><label>Description</label><input class="inv-d" placeholder="Labour charges"></div><div class="fg"><label>Qty</label><input type="number" class="inv-q" placeholder="1" min="0" oninput="calcInv()"></div><div class="fg"><label>Rate (Rs.)</label><input type="number" class="inv-r" placeholder="0" min="0" oninput="calcInv()"></div></div></div><button class="bsm bb-btn" onclick="addInvRow()" style="margin-bottom:10px"><i class="ti ti-plus"></i> Add Item</button><div class="r2"><div class="fg"><label>GST %</label><select id="inv-gst" onchange="calcInv()"><option value="0">No GST</option><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option></select></div><div class="fg"><label>Total Amount</label><input id="inv-tot" readonly style="font-weight:700;color:var(--g);font-size:14px"></div></div><button class="bg" onclick="genInv()" style="margin-bottom:8px"><i class="ti ti-file-invoice"></i> Invoice Generate Karo</button><div id="inv-prev" style="display:none"><div class="inv-box" id="inv-box"></div><div class="r2" style="margin-top:10px"><button class="bwa" style="margin:0" onclick="invWA()"><i class="ti ti-brand-whatsapp"></i> WhatsApp</button><button class="bem" style="margin:0;width:100%" onclick="invEmail()"><i class="ti ti-mail"></i> Email</button></div><div id="inv-wa-d" style="display:none;margin-top:8px"><div class="pv wa-pv" id="inv-wa-t"></div><a id="inv-wa-l" href="#" target="_blank" style="text-decoration:none"><button class="bwa" style="margin-top:7px"><i class="ti ti-brand-whatsapp"></i> Open WhatsApp</button></a></div><div id="inv-em-d" style="display:none;margin-top:8px"><div class="pv em-pv" id="inv-em-t"></div><a id="inv-em-l" href="#" target="_blank" style="text-decoration:none"><button class="bem" style="margin-top:7px;width:100%"><i class="ti ti-mail"></i> Open Email</button></a></div></div></div></div><!-- SALARY --><div class="sec" id="sec-salary"><div class="sec-banner" style="background:linear-gradient(135deg,#1D9E75,#0e7a57);box-shadow:04px16pxrgba(29,158,117,.3)"><div class="banner-icon"><i class="ti ti-wallet"></i></div><div><div class="banner-title">Salary / Vetan</div><div class="banner-sub">Workers ki salary calculate karo, slip WhatsApp pe bhejo</div></div></div><div class="ct"><i class="ti ti-wallet" style="color:var(--g)"></i> Salary / Vetan</div><div class="ib-b"><i class="ti ti-info-circle"></i> Worker select karo, attendance days bharo -- salary automatic calculate hogi.</div><div class="r2"><div class="fg"><label>Worker</label><select id="sal-wrk"><option value="">-- Select --</option></select></div><div class="fg"><label>Month</label><input type="month" id="sal-month"></div></div><div class="r3"><div class="fg"><label>Days Present</label><input type="number" id="sal-days" placeholder="26" min="0" max="31" oninput="calcSal()"></div><div class="fg"><label>Daily Wage (Rs.)</label><input type="number" id="sal-wage" placeholder="500" oninput="calcSal()"></div><div class="fg"><label>Overtime Days</label><input type="number" id="sal-ot" placeholder="0" min="0" oninput="calcSal()"></div></div><div class="r3"><div class="fg"><label>Advance (Rs.)</label><input type="number" id="sal-adv" placeholder="0" oninput="calcSal()"></div><div class="fg"><label>Deduction (Rs.)</label><input type="number" id="sal-ded" placeholder="0" oninput="calcSal()"></div><div class="fg"><label>Net Payable (Rs.)</label><input id="sal-net" readonly style="font-weight:700;color:var(--g);font-size:14px"></div></div><div class="fg"><label>Note</label><input id="sal-note" placeholder="e.g. Bonus included"></div><button class="bg" onclick="saveSal()" style="margin-bottom:8px"><i class="ti ti-check"></i> Record Karo</button><button class="bwa" onclick="salWA()"><i class="ti ti-brand-whatsapp"></i> Salary Slip WhatsApp karo</button><div id="sal-wa-d" style="display:none;margin-top:8px"><div class="pv wa-pv" id="sal-wa-t"></div><a id="sal-wa-l" href="#" target="_blank" style="text-decoration:none"><button class="bwa" style="margin-top:7px"><i class="ti ti-brand-whatsapp"></i> Open WhatsApp</button></a></div></div><div class="card"><div class="ct"><i class="ti ti-list" style="color:var(--pu)"></i> Salary Records</div><div class="mrow"><div class="met"><div class="mv" id="sal-tp" style="color:var(--g)">Rs.0</div><div class="ml">Total Paid</div></div><div class="met"><div class="mv" id="sal-ta" style="color:var(--am)">Rs.0</div><div class="ml">Advances</div></div><div class="met"><div class="mv" id="sal-tc">0</div><div class="ml">Records</div></div><div class="met"><div class="mv" id="sal-tw">0</div><div class="ml">Workers</div></div></div><div class="tw"><table><thead><tr><th>Worker</th><th>Month</th><th>Days</th><th>Wage/Day</th><th>Advance</th><th>Net Pay</th><th>Slip</th></tr></thead><tbody id="sal-tb"><tr><td colspan="7" class="es">Koi record nahi</td></tr></tbody></table></div></div></div><!-- EXPENSE --><div class="sec" id="sec-expense"><div class="sec-banner" style="background:linear-gradient(135deg,#E24B4A,#c0392b);box-shadow:04px16pxrgba(226,75,74,.3)"><div class="banner-icon"><i class="ti ti-receipt"></i></div><div><div class="banner-title">Expense / Kharch</div><div class="banner-sub">Petrol, labour, material — har kharch track karo</div></div></div><div class="ct"><i class="ti ti-receipt" style="color:var(--am)"></i> Expense Entry / Kharch</div><div class="r2"><div class="fg"><label>Date</label><input type="date" id="ex-date"></div><div class="fg"><label>Category</label><select id="ex-cat"><option>Petrol/Diesel</option><option>Labour Payment</option><option>Material Purchase</option><option>Vehicle Repair</option><option>Equipment Repair</option><option>Office Expense</option><option>Toll/Transport</option><option>Food/Tea</option><option>Site Expense</option><option>Electricity</option><option>Other</option></select></div></div><div class="r2"><div class="fg"><label>Amount (Rs.)</label><input type="number" id="ex-amt" placeholder="0" min="0"></div><div class="fg"><label>Department</label><select id="ex-dept"><option>LT/HT Line</option><option>Water Pipeline</option><option>Sewer Line</option><option>Gas Pipeline</option><option>Crusher</option><option>General</option></select></div></div><div class="fg"><label>Description</label><input id="ex-desc" placeholder="e.g. JCB diesel Sector 4"></div><div class="fg"><label>Paid By</label><select id="ex-paid"><option value="">-- Select --</option></select></div><button class="bg" onclick="addExp()"><i class="ti ti-plus"></i> Add Expense</button></div><div class="card"><div class="ct"><i class="ti ti-chart-pie" style="color:var(--pu)"></i> Expense Summary</div><div class="mrow"><div class="met"><div class="mv" id="ex-tot" style="color:var(--r)">Rs.0</div><div class="ml">Total</div></div><div class="met"><div class="mv" id="ex-tod" style="color:var(--am)">Rs.0</div><div class="ml">Aaj</div></div><div class="met"><div class="mv" id="ex-mon" style="color:var(--b)">Rs.0</div><div class="ml">Is Mahine</div></div><div class="met"><div class="mv" id="ex-cnt">0</div><div class="ml">Entries</div></div></div><div class="tbar"><button class="tb act" onclick="fExp('all',this)">All</button><button class="tb" onclick="fExp('Petrol/Diesel',this)">Petrol</button><button class="tb" onclick="fExp('Labour Payment',this)">Labour</button><button class="tb" onclick="fExp('Material Purchase',this)">Material</button><button class="tb" onclick="fExp('Vehicle Repair',this)">Vehicle</button></div><div class="tw"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Dept</th><th>Paid By</th><th>Amount</th></tr></thead><tbody id="exp-tb"><tr><td colspan="6" class="es">Koi expense nahi</td></tr></tbody></table></div></div></div><!-- PROJECTS --><div class="sec" id="sec-project"><div class="sec-banner" style="background:linear-gradient(135deg,#185FA5,#1a7fc1);box-shadow:04px16pxrgba(24,95,165,.3)"><div class="banner-icon"><i class="ti ti-calendar"></i></div><div><div class="banner-title">Projects</div><div class="banner-sub">Timeline, deadline, progress — sab projects ek jagah</div></div></div><div class="ct"><i class="ti ti-calendar" style="color:var(--b)"></i> New Project</div><div class="r2"><div class="fg"><label>Project Name</label><input id="pr-name" placeholder="e.g. 11kV Line Shifting Sector 4"></div><div class="fg"><label>Client</label><select id="pr-cl"><option value="">-- Select --</option></select></div></div><div class="r2"><div class="fg"><label>Department</label><select id="pr-dept"><option>LT/HT Line</option><option>Water Pipeline</option><option>Sewer Line</option><option>Gas Pipeline</option><option>Crusher</option></select></div><div class="fg"><label>Site Incharge</label><select id="pr-inc"><option value="">-- Select --</option></select></div></div><div class="r2"><div class="fg"><label>Start Date</label><input type="date" id="pr-start"></div><div class="fg"><label>Deadline</label><input type="date" id="pr-end"></div></div><div class="r2"><div class="fg"><label>Contract Value (Rs.)</label><input type="number" id="pr-val" placeholder="0"></div><div class="fg"><label>Progress (%)</label><input type="number" id="pr-pct" placeholder="0" min="0" max="100"></div></div><div class="fg"><label>Scope of Work</label><textarea id="pr-desc" placeholder="Kaam ka description..."></textarea></div><button class="bg" onclick="addProject()"><i class="ti ti-plus"></i> Project Add Karo</button></div><div class="card"><div class="ct"><i class="ti ti-list" style="color:var(--pu)"></i> All Projects</div><div class="tbar"><button class="tb act" onclick="fProj('all',this)">All</button><button class="tb" onclick="fProj('Active',this)">Active</button><button class="tb" onclick="fProj('Completed',this)">Completed</button><button class="tb" onclick="fProj('Delayed',this)">Delayed</button></div><div id="proj-list"><div class="es">Koi project nahi</div></div></div></div><!-- VEHICLE --><div class="sec" id="sec-vehicle"><div class="sec-banner" style="background:linear-gradient(135deg,#2c3e50,#34495e);box-shadow:04px16pxrgba(44,62,80,.3)"><div class="banner-icon"><i class="ti ti-truck"></i></div><div><div class="banner-title">Vehicle / Equipment</div><div class="banner-sub">JCB, truck, machinery — fuel, repair, trip log</div></div></div><div class="ct"><i class="ti ti-truck" style="color:var(--b)"></i> Vehicle / Equipment</div><div class="tbar"><button class="tb act" onclick="vTab('log',this)">Add Log</button><button class="tb" onclick="vTab('reg',this)">Register Vehicle</button></div><div id="v-log-form"><div class="r2"><div class="fg"><label>Vehicle</label><select id="vl-veh"><option value="">-- Select --</option></select></div><div class="fg"><label>Date</label><input type="date" id="vl-date"></div></div><div class="r2"><div class="fg"><label>Log Type</label><select id="vl-type"><option>Fuel Fill</option><option>Maintenance</option><option>Repair</option><option>Trip Log</option><option>Breakdown</option></select></div><div class="fg"><label>Amount (Rs.)</label><input type="number" id="vl-amt" placeholder="0"></div></div><div class="r2"><div class="fg"><label>Fuel (Liter) / KM</label><input type="number" id="vl-fuel" placeholder="0"></div><div class="fg"><label>Driver</label><select id="vl-drv"><option value="">-- Select --</option></select></div></div><div class="fg"><label>Description</label><input id="vl-desc" placeholder="e.g. Full tank diesel, site Sector 4"></div><button class="bg" onclick="addVLog()"><i class="ti ti-plus"></i> Log Add Karo</button></div><div id="v-reg-form" style="display:none"><div class="r2"><div class="fg"><label>Vehicle Name</label><input id="vr-name" placeholder="e.g. JCB, Tata 407"></div><div class="fg"><label>Vehicle Number</label><input id="vr-no" placeholder="MP09 AB 1234"></div></div><div class="r2"><div class="fg"><label>Type</label><select id="vr-type"><option>JCB/Excavator</option><option>Truck</option><option>Tempo</option><option>Car/Jeep</option><option>Motorcycle</option><option>Crane</option><option>Compressor</option><option>Generator</option><option>Other</option></select></div><div class="fg"><label>Department</label><select id="vr-dept"><option>LT/HT Line</option><option>Water Pipeline</option><option>Sewer Line</option><option>Gas Pipeline</option><option>Crusher</option><option>General</option></select></div></div><button class="bg" onclick="regVeh()"><i class="ti ti-plus"></i> Register</button></div></div><div class="card"><div class="ct"><i class="ti ti-list" style="color:var(--pu)"></i> Vehicle Log</div><div class="mrow"><div class="met"><div class="mv" id="vl-tot" style="color:var(--r)">Rs.0</div><div class="ml">Total Kharch</div></div><div class="met"><div class="mv" id="vl-fl" style="color:var(--am)">0 L</div><div class="ml">Total Fuel</div></div><div class="met"><div class="mv" id="vl-cnt">0</div><div class="ml">Entries</div></div><div class="met"><div class="mv" id="vl-vc">0</div><div class="ml">Vehicles</div></div></div><div class="tw"><table><thead><tr><th>Date</th><th>Vehicle</th><th>Type</th><th>Description</th><th>Fuel/KM</th><th>Driver</th><th>Amount</th></tr></thead><tbody id="vlog-tb"><tr><td colspan="7" class="es">Koi log nahi</td></tr></tbody></table></div></div></div><!-- PAYMENT --><div class="sec" id="sec-payment"><div class="sec-banner" style="background:linear-gradient(135deg,#1D9E75,#185FA5);box-shadow:04px16pxrgba(29,158,117,.3)"><div class="banner-icon"><i class="ti ti-cash"></i></div><div><div class="banner-title">Client Payments</div><div class="banner-sub">Outstanding track karo, payment reminder bhejo</div></div></div><div class="ct"><i class="ti ti-cash" style="color:var(--g)"></i> Client Payment Track</div><div class="r2"><div class="fg"><label>Client</label><select id="pay-cl"><option value="">-- Select --</option></select></div><div class="fg"><label>Invoice / Reference</label><input id="pay-inv" placeholder="e.g. INV-001"></div></div><div class="r2"><div class="fg"><label>Invoice Amount (Rs.)</label><input type="number" id="pay-tot" placeholder="0"></div><div class="fg"><label>Amount Received (Rs.)</label><input type="number" id="pay-rec" placeholder="0" oninput="calcPay()"></div></div><div class="r2"><div class="fg"><label>Payment Date</label><input type="date" id="pay-date"></div><div class="fg"><label>Payment Mode</label><select id="pay-mode"><option>Cash</option><option>NEFT/RTGS</option><option>UPI</option><option>Cheque</option></select></div></div><div class="fg"><label>Outstanding (Rs.)</label><input id="pay-out" readonly style="font-weight:700;color:var(--r);font-size:14px"></div><button class="bg" onclick="addPayment()" style="margin-bottom:8px"><i class="ti ti-check"></i> Record Karo</button><button class="bwa" onclick="payRemWA()"><i class="ti ti-brand-whatsapp"></i> Payment Reminder WhatsApp</button><div id="pay-wa-d" style="display:none;margin-top:8px"><div class="pv wa-pv" id="pay-wa-t"></div><a id="pay-wa-l" href="#" target="_blank" style="text-decoration:none"><button class="bwa" style="margin-top:7px"><i class="ti ti-brand-whatsapp"></i> Open WhatsApp</button></a></div></div><div class="card"><div class="ct"><i class="ti ti-list" style="color:var(--pu)"></i> Payment Records</div><div class="mrow"><div class="met"><div class="mv" id="pt-inv" style="color:var(--b)">Rs.0</div><div class="ml">Invoiced</div></div><div class="met"><div class="mv" id="pt-rec" style="color:var(--g)">Rs.0</div><div class="ml">Received</div></div><div class="met"><div class="mv" id="pt-out" style="color:var(--r)">Rs.0</div><div class="ml">Outstanding</div></div><div class="met"><div class="mv" id="pt-cnt">0</div><div class="ml">Records</div></div></div><div class="tw"><table><thead><tr><th>Client</th><th>Invoice</th><th>Total</th><th>Received</th><th>Outstanding</th><th>Mode</th><th>Date</th><th></th></tr></thead><tbody id="pay-tb"><tr><td colspan="8" class="es">Koi record nahi</td></tr></tbody></table></div></div></div><!-- SUBCONTRACTOR --><div class="sec" id="sec-sub"><div class="sec-banner" style="background:linear-gradient(135deg,#8e44ad,#9b59b6);box-shadow:04px16pxrgba(142,68,173,.3)"><div class="banner-icon"><i class="ti ti-users-group"></i></div><div><div class="banner-title">Subcontractor</div><div class="banner-sub">Work order, payment, retention, TDS — sab manage karo</div></div></div><div class="card"><div class="ct"><i class="ti ti-users-group" style="color:var(--b)"></i> Subcontractor Register</div><div class="r2"><div class="fg"><label>Firm / Person Name</label><input id="sc-name" placeholder="e.g. Sharma Contractors"></div><div class="fg"><label>Mobile (WhatsApp)</label><input type="tel" id="sc-mobile" placeholder="91XXXXXXXXXX"></div></div><div class="r2"><div class="fg"><label>Email (optional)</label><input type="email" id="sc-email" placeholder="email@example.com"></div><div class="fg"><label>GST Number (optional)</label><input id="sc-gst" placeholder="27AAAAA0000A1Z5"></div></div><div class="r2"><div class="fg"><label>Kaam ka Type</label><select id="sc-type"><option>Labour Contractor</option><option>Civil Contractor</option><option>Electrical Contractor</option><option>Pipe Laying Contractor</option><option>Crusher Contractor</option><option>Excavation Contractor</option><option>Transport Contractor</option><option>Other</option></select></div><div class="fg"><label>Department</label><select id="sc-dept"><option>LT/HT Line</option><option>Water Pipeline</option><option>Sewer Line</option><option>Gas Pipeline</option><option>Crusher</option><option>General</option></select></div></div><div class="fg"><label>Address / Location</label><input id="sc-addr" placeholder="e.g. Bhopal, MP"></div><button class="bg" onclick="addSub()"><i class="ti ti-plus"></i> Register Subcontractor</button></div><!-- Work Order --><div class="card"><div class="ct"><i class="ti ti-file-text" style="color:var(--am)"></i> Work Order / Kaam Assign Karo</div><div class="r2"><div class="fg"><label>Subcontractor</label><select id="wo-sub"><option value="">-- Select --</option></select></div><div class="fg"><label>Work Order Date</label><input type="date" id="wo-date"></div></div><div class="r2"><div class="fg"><label>Project / Location</label><input id="wo-loc" placeholder="e.g. 11kV Line Sector 4, NH-12"></div><div class="fg"><label>Department</label><select id="wo-dept"><option>LT/HT Line</option><option>Water Pipeline</option><option>Sewer Line</option><option>Gas Pipeline</option><option>Crusher</option></select></div></div><div class="fg"><label>Scope of Work</label><textarea id="wo-scope" placeholder="e.g. 500m ACSR conductor stringing, pole erection 50 nos..."></textarea></div><div class="r3"><div class="fg"><label>Contract Amount (Rs.)</label><input type="number" id="wo-amt" placeholder="0" min="0"></div><div class="fg"><label>Start Date</label><input type="date" id="wo-start"></div><div class="fg"><label>Completion Date</label><input type="date" id="wo-end"></div></div><div class="r2"><div class="fg"><label>Advance % (0-50)</label><input type="number" id="wo-adv-pct" placeholder="10" min="0" max="50" oninput="calcWOAdv()"></div><div class="fg"><label>Advance Amount (Rs.)</label><input id="wo-adv-amt" readonly style="font-weight:700;color:var(--am)"></div></div><button class="bg" onclick="addWO()" style="margin-bottom:8px"><i class="ti ti-plus"></i> Work Order Create Karo</button><button class="bwa" onclick="sendWO()"><i class="ti ti-brand-whatsapp"></i> Work Order WhatsApp karo</button><div id="wo-wa-d" style="display:none;margin-top:10px"><div class="pv wa-pv" id="wo-wa-t"></div><a id="wo-wa-l" href="#" target="_blank" style="text-decoration:none"><button class="bwa" style="margin-top:7px"><i class="ti ti-brand-whatsapp"></i> Open WhatsApp</button></a></div></div><!-- Payment Track --><div class="card"><div class="ct"><i class="ti ti-cash" style="color:var(--g)"></i> Payment Track / Bhugtan</div><div class="ib-b"><i class="ti ti-info-circle"></i> Running bill, advance, retention aur TDS automatically calculate hoga.</div><div class="r2"><div class="fg"><label>Subcontractor</label><select id="sp-sub" onchange="loadWOs()"><option value="">-- Select --</option></select></div><div class="fg"><label>Work Order</label><select id="sp-wo"><option value="">-- Select WO --</option></select></div></div><div class="r3"><div class="fg"><label>Running Bill (Rs.)</label><input type="number" id="sp-bill" placeholder="0" oninput="calcSubPay()"></div><div class="fg"><label>Retention % (usu. 10%)</label><input type="number" id="sp-ret" placeholder="10" min="0" max="30" oninput="calcSubPay()"></div><div class="fg"><label>TDS % (usu. 2%)</label><input type="number" id="sp-tds" placeholder="2" min="0" max="10" oninput="calcSubPay()"></div></div><div class="r3"><div class="fg"><label>Advance Deduct (Rs.)</label><input type="number" id="sp-adv-ded" placeholder="0" oninput="calcSubPay()"></div><div class="fg"><label>Other Deduction (Rs.)</label><input type="number" id="sp-other" placeholder="0" oninput="calcSubPay()"></div><div class="fg"><label>Net Payable (Rs.)</label><input id="sp-net" readonly style="font-weight:700;color:var(--g);font-size:14px"></div></div><div class="r2"><div class="fg"><label>Payment Date</label><input type="date" id="sp-date"></div><div class="fg"><label>Payment Mode</label><select id="sp-mode"><option>Cash</option><option>NEFT/RTGS</option><option>UPI</option><option>Cheque</option></select></div></div><div class="fg"><label>Note</label><input id="sp-note" placeholder="e.g. Running bill no. 3"></div><button class="bg" onclick="addSubPay()" style="margin-bottom:8px"><i class="ti ti-check"></i> Payment Record Karo</button><button class="bwa" onclick="subPayWA()"><i class="ti ti-brand-whatsapp"></i> Payment Slip WhatsApp karo</button><div id="sp-wa-d" style="display:none;margin-top:8px"><div class="pv wa-pv" id="sp-wa-t"></div><a id="sp-wa-l" href="#" target="_blank" style="text-decoration:none"><button class="bwa" style="margin-top:7px"><i class="ti ti-brand-whatsapp"></i> Open WhatsApp</button></a></div></div><!-- Lists --><div class="card"><div class="ct"><i class="ti ti-list" style="color:var(--pu)"></i> Subcontractors & Work Orders</div><div class="tbar"><button class="tb act" onclick="fSub('subs',this)">Registered</button><button class="tb" onclick="fSub('wos',this)">Work Orders</button><button class="tb" onclick="fSub('pays',this)">Payments</button></div><div id="sub-list-content"></div></div></div><!-- WHATSAPP HUB --><div class="sec" id="sec-wa"><div class="sec-banner" style="background:linear-gradient(135deg,#25D366,#1da851);box-shadow:04px16pxrgba(37,211,102,.3)"><div class="banner-icon"><i class="ti ti-brand-whatsapp"></i></div><div><div class="banner-title">WhatsApp Hub</div><div class="banner-sub">Daily report, shortage alert, payment reminder — ek tap mein</div></div></div><div class="ct"><i class="ti ti-brand-whatsapp" style="color:var(--wa)"></i> WhatsApp Hub</div><div class="tbar"><button class="tb act" onclick="waTab('daily',this)">Daily Report</button><button class="tb" onclick="waTab('shortage',this)">Shortage Alert</button><button class="tb" onclick="waTab('payment',this)">Payment Reminder</button><button class="tb" onclick="waTab('custom',this)">Custom</button></div><div id="wa-daily"><div class="fg"><label>Department</label><select id="wa-dept"><option>LT/HT Line</option><option>Water Pipeline</option><option>Sewer Line</option><option>Gas Pipeline</option><option>Crusher</option></select></div><div class="r2"><div class="fg"><label>Location No. / जगह</label><input id="wa-loc" placeholder="e.g. Sector 4, Chainage 0+500"></div><div class="fg"><label>Team Name / टीम</label><input id="wa-team" placeholder="e.g. Team A, Ramesh Group"></div></div><div class="r2"><div class="fg"><label>Workers Present / मजदूर</label><input type="number" id="wa-prs" placeholder="15"></div><div class="fg"><label>Key Update / मुख्य काम</label><input id="wa-upd" placeholder="e.g. 200m pipe shifting complete"></div></div></div><div id="wa-shortage" style="display:none"><div class="fg"><label>Material</label><input id="wa-sm" placeholder="e.g. 11kV H-Beam Pole"></div><div class="r2"><div class="fg"><label>Required</label><input type="number" id="wa-sr" placeholder="100"></div><div class="fg"><label>Available</label><input type="number" id="wa-sa" placeholder="20"></div></div><div class="fg"><label>Urgency</label><select id="wa-su"><option>URGENT - Kaam ruka hai</option><option>High - 1-2 din mein chahiye</option><option>Medium - Is hafte chahiye</option></select></div></div><div id="wa-payment" style="display:none"><div class="fg"><label>Client</label><select id="wa-pc"><option value="">-- Select --</option></select></div><div class="r2"><div class="fg"><label>Invoice No</label><input id="wa-pi" placeholder="INV-001"></div><div class="fg"><label>Amount Due (Rs.)</label><input type="number" id="wa-pa" placeholder="0"></div></div><div class="fg"><label>Due Date</label><input type="date" id="wa-pd"></div></div><div id="wa-custom" style="display:none"><div class="fg"><label>Message Type</label><select id="wa-ct"><option>General Update</option><option>Meeting Call</option><option>Safety Alert</option><option>Holiday Notice</option><option>Work Order</option></select></div><div class="fg"><label>Message</label><textarea id="wa-cm" placeholder="Apna message likhein..."></textarea></div></div><div class="sl">Send To (checkmark lagao)</div><div id="wa-recip" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"><div class="es" style="text-align:left;padding:4px">Pehle People add karo</div></div><button class="bg" onclick="prevWA()"><i class="ti ti-eye"></i> Preview and Send</button><div id="wa-prev" style="display:none;margin-top:10px"><div class="pv wa-pv" id="wa-msg"></div><div class="sl" style="margin-top:10px">Send Links</div><div id="wa-links" style="display:flex;flex-direction:column;gap:6px"></div></div></div></div><!-- SUPERVISOR --><div class="sec" id="sec-sup"><div class="sec-banner" style="background:linear-gradient(135deg,#185FA5,#533AB7);box-shadow:04px16pxrgba(24,95,165,.3)"><div class="banner-icon"><i class="ti ti-clipboard-list"></i></div><div><div class="banner-title">Supervisor Entry</div><div class="banner-sub">Attendance, progress, problems — daily report submit karo</div></div></div><div class="tbar" id="sup-dt" style="overflow-x:auto;flex-wrap:nowrap"></div><!-- Supervisor Name --><div class="r2"><div class="fg"><label>Supervisor Name / नाम</label><input id="s-name" placeholder="e.g. Ramesh Kumar"></div><div class="fg"><label>Report Date / तारीख</label><input type="date" id="s-date"></div></div><!-- Attendance --><div class="sl">Attendance / उपस्थिति</div><div class="r3" style="margin-bottom:12px"><div class="met"><div class="mv" id="sa-p" style="color:var(--g)">0</div><div class="ml">Present</div></div><div class="met"><div class="mv" id="sa-a" style="color:var(--r)">0</div><div class="ml">Absent</div></div><div class="met"><div class="mv" id="sa-h" style="color:var(--am)">0</div><div class="ml">Half Day</div></div></div><div class="r3"><div class="fg"><label>Present</label><input type="number" id="s-p" placeholder="0" oninput="updA()"></div><div class="fg"><label>Absent</label><input type="number" id="s-a" placeholder="0" oninput="updA()"></div><div class="fg"><label>Half Day</label><input type="number" id="s-h" placeholder="0" oninput="updA()"></div></div><!-- Aaj ka Kaam --><div class="sl">Aaj ka Kaam / Today's Work</div><div class="r3"><div class="fg"><label>Aaj ka kaam (%)</label><input type="number" id="s-td" placeholder="70" min="0" max="100"></div><div class="fg"><label>Date / तारीख</label><input type="date" id="s-work-date"></div><div class="fg"><label>Location / जगह</label><input id="s-work-loc" placeholder="e.g. Sector 4, NH-12"></div></div><!-- Total Progress --><div class="sl">Total Progress / कुल प्रगति</div><div class="r3"><div class="fg"><label>Kaam Completed (m/nos)</label><input type="number" id="s-tt-done" placeholder="e.g. 250"></div><div class="fg"><label>Unit</label><select id="s-tt-unit"><option>Meter</option><option>Nos</option><option>MT</option><option>RMT</option><option>Km</option><option>Sqm</option></select></div><div class="fg"><label>Total Target</label><input type="number" id="s-tt-total" placeholder="e.g. 500"></div></div><!-- Problems --><div class="sl">Problems / समस्याएं</div><div class="r2"><div class="fg"><label>Problem Location / जगह</label><input id="s-pr-loc" placeholder="e.g. Chainage 0+500"></div><div class="fg"><label>Problem Type</label><select id="s-pr-type"><option>-- Select --</option><option>Material Shortage</option><option>Labour Issue</option><option>Equipment Breakdown</option><option>Site Access Problem</option><option>Weather Issue</option><option>Utility Conflict</option><option>Permission Issue</option><option>Other</option></select></div></div><div class="fg"><label>Problem Details</label><textarea id="s-pr" placeholder="Aaj kya problem aayi..."></textarea></div><!-- Kal ka Plan --><div class="sl">Kal ka Plan / Tomorrow's Plan</div><div class="r2"><div class="fg"><label>Location / जगह</label><input id="s-tm-loc" placeholder="e.g. Sector 5, near substation"></div><div class="fg"><label>Target Quantity</label><input id="s-tm-qty" placeholder="e.g. 100m pipe laying"></div></div><div class="fg"><label>Plan Details</label><textarea id="s-tm" placeholder="Kal kya karna hai..."></textarea></div><button class="bg" style="margin-bottom:8px" onclick="subSup()"><i class="ti ti-check"></i> Submit Report</button><button class="bwa" onclick="supWA()"><i class="ti ti-brand-whatsapp"></i> Boss ko WhatsApp Report</button><div id="sup-wa-d" style="display:none;margin-top:8px"><div class="pv wa-pv" id="sup-wa-t"></div><a id="sup-wa-l" href="#" target="_blank" style="text-decoration:none"><button class="bwa" style="margin-top:7px"><i class="ti ti-brand-whatsapp"></i> Open WhatsApp</button></a></div></div></div><!-- REPORT HISTORY --><!-- SEARCH --><!-- RUNNING BILL --><div class="sec" id="sec-runbill"><div class="sec-banner" style="background:linear-gradient(135deg,#1D9E75,#185FA5);box-shadow:04px16pxrgba(29,158,117,.3)"><div class="banner-icon"><i class="ti ti-file-dollar"></i></div><div><div class="banner-title">Running Bill</div><div class="banner-sub">Client ko monthly kaam ke hisaab se bill banao</div></div></div><div class="card"><div class="ct"><i class="ti ti-file-dollar" style="color:var(--g)"></i> Running Bill Banao</div><div class="r2"><div class="fg"><label>Client</label><select id="rb-cl"><option value="">-- Select --</option></select></div><div class="fg"><label>Bill Date</label><input type="date" id="rb-date"></div></div><div class="r2"><div class="fg"><label>Project / Work</label><input id="rb-proj" placeholder="e.g. 11kV Line Shifting Sector 4"></div><div class="fg"><label>Bill Period</label><input id="rb-period" placeholder="e.g. May 1-31, 2025"></div></div><div class="r3"><div class="fg"><label>Contract Amount (Rs.)</label><input type="number" id="rb-contract" placeholder="0" oninput="calcRB()"></div><div class="fg"><label>Work Done (%)</label><input type="number" id="rb-pct" placeholder="60" min="0" max="100" oninput="calcRB()"></div><div class="fg"><label>Bill Amount (Rs.)</label><input id="rb-bill-amt" readonly style="font-weight:700;color:var(--b);font-size:14px"></div></div><div class="r3"><div class="fg"><label>Previous Billed (Rs.)</label><input type="number" id="rb-prev" placeholder="0" oninput="calcRB()"></div><div class="fg"><label>Retention % (10%)</label><input type="number" id="rb-ret" placeholder="10" oninput="calcRB()"></div><div class="fg"><label>Net Payable (Rs.)</label><input id="rb-net" readonly style="font-weight:700;color:var(--g);font-size:14px"></div></div><div class="fg"><label>Remarks</label><input id="rb-remark" placeholder="e.g. 3rd Running Bill"></div><button class="bg" onclick="genRunBill()" style="margin-bottom:8px"><i class="ti ti-file-invoice"></i> Running Bill Generate Karo</button><div id="rb-preview" style="display:none"><div class="inv-box" id="rb-box"></div><div class="r2" style="margin-top:10px"><button class="bwa" onclick="rbWA()" style="margin:0"><i class="ti ti-brand-whatsapp"></i> WhatsApp</button><button class="bem" onclick="rbPrint()" style="margin:0;width:100%"><i class="ti ti-printer"></i> Print / PDF</button></div></div></div><div class="card"><div class="ct"><i class="ti ti-list" style="color:var(--pu)"></i> Running Bills History</div><div id="rb-list"><div class="es">Koi running bill nahi</div></div></div></div><!-- LABOUR REGISTER --><div class="sec" id="sec-labour"><div class="sec-banner" style="background:linear-gradient(135deg,#BA7517,#e6931a);box-shadow:04px16pxrgba(186,117,23,.3)"><div class="banner-icon"><i class="ti ti-id-badge"></i></div><div><div class="banner-title">Labour Register</div><div class="banner-sub">Muster Roll — sarkari format mein labour record</div></div></div><div class="card"><div class="ct"><i class="ti ti-user-plus" style="color:var(--am)"></i> Worker Entry</div><div class="r2"><div class="fg"><label>Worker Name</label><input id="lr-name" placeholder="e.g. Mohan Lal"></div><div class="fg"><label>Father's Name</label><input id="lr-fname" placeholder="e.g. Ram Lal"></div></div><div class="r3"><div class="fg"><label>Mobile</label><input type="tel" id="lr-mobile" placeholder="9XXXXXXXXX"></div><div class="fg"><label>Trade / Kaam</label><select id="lr-trade"><option>Helper</option><option>Mason</option><option>Electrician</option><option>Plumber</option><option>Carpenter</option><option>Welder</option><option>Driver</option><option>Operator</option><option>Supervisor</option></select></div><div class="fg"><label>Daily Wage (Rs.)</label><input type="number" id="lr-wage" placeholder="500"></div></div><div class="r2"><div class="fg"><label>Joining Date</label><input type="date" id="lr-join"></div><div class="fg"><label>Department</label><select id="lr-dept"><option>LT/HT Line</option><option>Water Pipeline</option><option>Sewer Line</option><option>Gas Pipeline</option><option>Crusher</option></select></div></div><div class="fg"><label>Address</label><input id="lr-addr" placeholder="e.g. Village Berasia, Bhopal"></div><button class="bg" onclick="addLabour()"><i class="ti ti-plus"></i> Add to Register</button></div><div class="card"><div class="ct"><i class="ti ti-calendar-stats" style="color:var(--am)"></i> Monthly Attendance</div><div class="r3"><div class="fg"><label>Worker</label><select id="la-worker"><option value="">-- Select --</option></select></div><div class="fg"><label>Month</label><input type="month" id="la-month"></div><div class="fg"><label>Days Present</label><input type="number" id="la-days" placeholder="26" oninput="calcLabourPay()"></div></div><div class="r3"><div class="fg"><label>OT Days</label><input type="number" id="la-ot" placeholder="0" oninput="calcLabourPay()"></div><div class="fg"><label>Advance (Rs.)</label><input type="number" id="la-adv" placeholder="0" oninput="calcLabourPay()"></div><div class="fg"><label>Net Wage (Rs.)</label><input id="la-net" readonly style="font-weight:700;color:var(--g);font-size:14px"></div></div><button class="bg" onclick="addLabourAtt()" style="margin-bottom:8px"><i class="ti ti-check"></i> Save Attendance</button><button class="bwa" onclick="labourSlipWA()"><i class="ti ti-brand-whatsapp"></i> Wage Slip WhatsApp karo</button></div><div class="card"><div class="ct"><i class="ti ti-printer" style="color:var(--am)"></i> Muster Roll / Register</div><div class="r2"><div class="fg"><label>Month Select</label><input type="month" id="mr-month"></div><div class="fg"><label>Department</label><select id="mr-dept"><option value="">All</option><option>LT/HT Line</option><option>Water Pipeline</option><option>Sewer Line</option><option>Gas Pipeline</option><option>Crusher</option></select></div></div><button class="bg" onclick="refLabourList()" style="margin-bottom:8px"><i class="ti ti-eye"></i> Register Dekho</button><button class="bem" onclick="printLabour()" style="width:100%"><i class="ti ti-printer"></i> Print Muster Roll</button><div id="labour-list" style="margin-top:12px"><div class="es">Koi worker nahi</div></div></div></div><!-- MATERIAL RECONCILIATION --><div class="sec" id="sec-matrecon"><div class="sec-banner" style="background:linear-gradient(135deg,#E24B4A,#e86160);box-shadow:04px16pxrgba(226,75,74,.3)"><div class="banner-icon"><i class="ti ti-scale"></i></div><div><div class="banner-title">Material Reconciliation</div><div class="banner-sub">Ordered vs Received vs Used vs Balance — poora hisaab</div></div></div><div class="card"><div class="ct"><i class="ti ti-filter" style="color:var(--r)"></i> Filter by Department</div><div class="r2"><div class="fg"><label>Department</label><select id="mr-recon-dept" onchange="refMatRecon()"><option value="">All Departments</option><option>LT/HT Line</option><option>Water Pipeline</option><option>Sewer Line</option><option>Gas Pipeline</option><option>Crusher</option></select></div><div class="fg"><label>Status</label><select id="mr-status" onchange="refMatRecon()"><option value="">All</option><option value="ok">OK</option><option value="low">Low Stock</option><option value="out">Out of Stock</option></select></div></div></div><div class="card"><div class="ct"><i class="ti ti-table" style="color:var(--r)"></i> Reconciliation Report</div><div class="mrow" id="recon-metrics"><div class="met"><div class="mv" id="rc-ordered" style="color:var(--b)">0</div><div class="ml">Total Ordered</div></div><div class="met"><div class="mv" id="rc-received" style="color:var(--g)">0</div><div class="ml">Received</div></div><div class="met"><div class="mv" id="rc-used" style="color:var(--am)">0</div><div class="ml">Dispatched</div></div><div class="met"><div class="mv" id="rc-balance" style="color:var(--r)">0</div><div class="ml">Balance</div></div></div><div class="tw"><table><thead><tr><th>Material</th><th>Dept</th><th>Ordered</th><th>Received</th><th>Dispatched</th><th>Balance</th><th>Pending Order</th><th>Status</th></tr></thead><tbody id="recon-tb"><tr><td colspan="8" class="es">Koi data nahi — Orders aur Store use karo</td></tr></tbody></table></div><button class="bem" onclick="printRecon()" style="width:100%;margin-top:12px"><i class="ti ti-printer"></i> Print Reconciliation Report</button></div></div><!-- SAFETY CHECKLIST --><div class="sec" id="sec-checklist"><div class="sec-banner" style="background:linear-gradient(135deg,#e74c3c,#c0392b);box-shadow:04px16pxrgba(231,76,60,.3)"><div class="banner-icon"><i class="ti ti-checklist"></i></div><div><div class="banner-title">Safety Checklist</div><div class="banner-sub">Daily site safety verification — har din tick karo</div></div></div><div class="card"><div class="ct"><i class="ti ti-shield-check" style="color:var(--r)"></i> Daily Safety Check</div><div class="r2"><div class="fg"><label>Site / Location</label><input id="cl-site" placeholder="e.g. Sector 4, NH-12"></div><div class="fg"><label>Date</label><input type="date" id="cl-date"></div></div><div class="fg"><label>Supervisor Name</label><input id="cl-sup" placeholder="Supervisor ka naam"></div><div class="sl">PPE (Personal Protective Equipment)</div><div id="checklist-items" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px"></div><div class="sl">Site Conditions</div><div id="checklist-site" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px"></div><div class="fg"><label>Remarks / Observations</label><textarea id="cl-remarks" placeholder="Koi specific observation ya issue..."></textarea></div><button class="bg" onclick="saveChecklist()" style="margin-bottom:8px"><i class="ti ti-check"></i> Checklist Submit Karo</button><button class="bwa" onclick="checklistWA()"><i class="ti ti-brand-whatsapp"></i> Boss ko WhatsApp Bhejo</button></div><div class="card"><div class="ct"><i class="ti ti-history" style="color:var(--pu)"></i> Previous Checklists</div><div id="checklist-history"><div class="es">Koi checklist nahi</div></div></div></div><!-- BOSS --><div class="sec" id="sec-boss"><div class="sec-banner" style="background:linear-gradient(135deg,#1a1a2e,#16213e);box-shadow:04px16pxrgba(0,0,0,.4)"><div class="banner-icon" style="background:rgba(255,255,255,.15)"><i class="ti ti-chart-bar"></i></div><div><div class="banner-title">Boss Dashboard</div><div class="banner-sub">Poori company ka overview — ek jagah sab kuch</div></div></div><div style="font-size:13px;opacity:.8;margin-bottom:8px">BS Infra -- Today Overview</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px"><div style="text-align:center"><div style="font-size:22px;font-weight:800" id="b-p">0</div><div style="font-size:10px;opacity:.8">Present</div></div><div style="text-align:center"><div style="font-size:22px;font-weight:800" id="b-ord">0</div><div style="font-size:10px;opacity:.8">Orders</div></div><div style="text-align:center"><div style="font-size:22px;font-weight:800" id="b-exp">Rs.0</div><div style="font-size:10px;opacity:.8">Aaj Kharch</div></div><div style="text-align:center"><div style="font-size:22px;font-weight:800" id="b-out">Rs.0</div><div style="font-size:10px;opacity:.8">Outstanding</div></div></div></div><div class="card"><div class="ct"><i class="ti ti-progress" style="color:var(--b)"></i> Department Progress</div><div id="boss-dept"></div></div><div class="card"><div class="ct"><i class="ti ti-alert-triangle" style="color:var(--am)"></i> Alerts</div><div id="boss-alerts"><div class="es">Sab theek hai!</div></div></div><div class="card"><div class="ct"><i class="ti ti-cash" style="color:var(--r)"></i> Outstanding Payments</div><div class="tw"><table><thead><tr><th>Client</th><th>Invoice</th><th>Total</th><th>Received</th><th>Due</th></tr></thead><tbody id="boss-pay-tb"><tr><td colspan="5" class="es">Koi outstanding nahi</td></tr></tbody></table></div></div><div class="card"><div class="ct"><i class="ti ti-chart-pie" style="color:var(--pu)"></i> Expense Breakdown</div><div id="boss-exp-bk"><div class="es">Koi expense nahi</div></div></div><button class="bwa" onclick="bossWA()"><i class="ti ti-brand-whatsapp"></i> Sabko Daily Summary WhatsApp Karo</button><div id="boss-wa-d" style="display:none;margin-top:8px"><div class="pv wa-pv" id="boss-wa-t"></div><div id="boss-wa-ls" style="display:flex;flex-direction:column;gap:6px;margin-top:7px"></div></div></div></div><!-- end content --><div class="toast" id="toast"></div><script>// PERFORMANCE: Debounce for search inputs
-function debounce(fn, delay) {
-var timer;return function() {
-var args = arguments, ctx = this;
-clearTimeout(timer);
-timer = setTimeout(function() { fn.apply(ctx, args); }, delay);
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BS Infra — Management System</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<link rel="stylesheet" href="professional-upgrade.css">
+<style>
+/* Login Screen */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; }
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.login-bg-pattern {
+  position: fixed;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.login-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 48px 40px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.05);
+  position: relative;
+  z-index: 1;
+}
+.login-logo {
+  width: 72px; height: 72px;
+  background: linear-gradient(135deg, #1D9E75, #185FA5);
+  border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 24px;
+  font-size: 32px; color: #fff;
+  box-shadow: 0 8px 24px rgba(29,158,117,0.3);
+}
+.login-title { font-size: 28px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px; text-align: center; }
+.login-sub { font-size: 14px; color: #64748b; text-align: center; margin: 6px 0 32px; }
+.login-field { margin-bottom: 16px; }
+.login-label { display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 6px; }
+.login-input {
+  width: 100%; padding: 13px 16px;
+  border: 2px solid #e5e7eb; border-radius: 12px;
+  font-size: 15px; font-family: inherit;
+  background: #f9fafb; transition: all 0.2s;
+}
+.login-input:focus { outline: none; border-color: #1D9E75; background: #fff; box-shadow: 0 0 0 4px rgba(29,158,117,0.1); }
+.login-btn {
+  width: 100%; padding: 14px;
+  background: linear-gradient(135deg, #1D9E75, #185FA5);
+  color: #fff; border: none; border-radius: 12px;
+  font-size: 16px; font-weight: 700; cursor: pointer;
+  margin-top: 8px; transition: all 0.2s;
+  box-shadow: 0 4px 16px rgba(29,158,117,0.3);
+}
+.login-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(29,158,117,0.4); }
+.login-btn:active { transform: translateY(0); }
+.login-error { color: #ef4444; font-size: 13px; text-align: center; margin-top: 14px; display: none; font-weight: 500; }
+.login-footer { text-align: center; margin-top: 24px; font-size: 12px; color: #94a3b8; }
+.login-footer a { color: #1D9E75; text-decoration: none; font-weight: 600; }
+.login-roles { margin-top: 20px; padding-top: 20px; border-top: 1px solid #f1f5f9; }
+.login-roles-title { font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; text-align: center; }
+.login-roles-grid { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.login-role-chip {
+  padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 600;
+  background: #f1f5f9; color: #475569; cursor: pointer; transition: all 0.15s;
+}
+.login-role-chip:hover { background: #e2e8f0; }
+.app-container { display: none; }
+.app-container.visible { display: block; }
+</style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div class="login-page" id="login-page">
+  <div class="login-bg-pattern"></div>
+  <div class="login-card">
+    <div class="login-logo"><i class="ti ti-building-factory-2"></i></div>
+    <div class="login-title">BS Infra</div>
+    <div class="login-sub">Infrastructure Management System</div>
+    
+    <form onsubmit="doLogin(event)">
+      <div class="login-field">
+        <label class="login-label">Username</label>
+        <input class="login-input" id="login-user" type="text" placeholder="Enter username" autocomplete="username">
+      </div>
+      <div class="login-field">
+        <label class="login-label">Password</label>
+        <input class="login-input" id="login-pass" type="password" placeholder="Enter password" autocomplete="current-password">
+      </div>
+      <button type="submit" class="login-btn">
+        <i class="ti ti-login"></i>&nbsp; Sign In
+      </button>
+      <div class="login-error" id="login-error">Invalid username or password</div>
+    </form>
+
+    <div class="login-roles">
+      <div class="login-roles-title">Quick Login (Demo)</div>
+      <div class="login-roles-grid">
+        <span class="login-role-chip" onclick="quickLogin('boss')">Boss</span>
+        <span class="login-role-chip" onclick="quickLogin('incharge')">Incharge</span>
+        <span class="login-role-chip" onclick="quickLogin('engineer')">Engineer</span>
+        <span class="login-role-chip" onclick="quickLogin('supervisor')">Supervisor</span>
+        <span class="login-role-chip" onclick="quickLogin('store')">Store</span>
+        <span class="login-role-chip" onclick="quickLogin('driver')">Driver</span>
+      </div>
+    </div>
+
+    <div class="login-footer">
+      Powered by <a href="#">BS Infra Construction</a> &copy; 2026
+    </div>
+  </div>
+</div>
+
+<!-- APP (loads the original app in iframe) -->
+<div class="app-container" id="app-container">
+  <iframe id="app-frame" src="BSInfra_v5.html" style="width:100%;height:100vh;border:none;"></iframe>
+</div>
+
+<script>
+// Demo credentials
+var USERS = {
+  'boss':       { pass: 'boss123',    role: 'Boss / Owner' },
+  'incharge':   { pass: 'incharge123', role: 'Site Incharge' },
+  'engineer':   { pass: 'engineer123', role: 'Site Engineer' },
+  'supervisor': { pass: 'super123',   role: 'Supervisor' },
+  'store':      { pass: 'store123',   role: 'Storekeeper' },
+  'driver':     { pass: 'driver123',  role: 'Driver' },
+  'admin':      { pass: 'Admin@123',  role: 'Admin' }
 };
-}
-// PERFORMANCE: Limit table rows to 50 max for large datasets
-function limitRows(arr, max) {
-if (!max) max = 50;return arr.length > max ? arr.slice(0, max) : arr;
-}
-// PERFORMANCE: Lazy load sections - only render when tab is opened
-var _sectionRendered = {};
-function markRendered(id) { _sectionRendered[id] = true; }
-// ============================================
-// GLOBAL VARIABLES — pehle define karo
-// ============================================
-var DEPTS=['LT/HT Line','Water Pipeline','Sewer Line','Gas Pipeline','Crusher'];var DE=['[E]','[W]','[S]','[G]','[C]'];var AVC=[['#e8f0fb','#185FA5'],['#e8f8f2','#0e7a57'],['#fef3e2','#7d5200'],['#eeecfd','#533AB7'],['#fde8e8','#c0392b'],['#e1f5ee','#0F6E56'],['#fbeaf0','#993556']];var people=[],orders=[],store={},dispatches=[],supR={},curDept=0,salRecs=[],expenses=[],projects=[],vehicles=[],vLogs=[],payments=[],movements=[],waSel=[],invRowCnt=1,curWATab='daily';var subcontractors=[],workOrders=[],subPayments=[];
-// Auto-open app on load (no login required)
-function doLogout(){} // stub
-var MATS=['11kV H-Beam Pole','11kV PCC Pole','11kV Disc Insulator','11kV Pin Insulator','11kV Stay Wire','11kV ACSR Conductor (m)','11kV AB Cable (m)','11kV Gang Switch','11kV Dropout Fuse','11kV Lightning Arrester','11kV Cross Arm','11kV Clamp and Fitting','11kV Transformer (KVA)','33kV H-Beam Pole','33kV PCC Pole','33kV Disc Insulator','33kV Stay Wire','33kV ACSR Conductor (m)','33kV AB Cable (m)','33kV Gang Switch','33kV Dropout Fuse','33kV Lightning Arrester','33kV Cross Arm','33kV Clamp and Fitting','33kV Transformer (KVA)','LT PCC Pole','LT ACSR Conductor (m)','LT AB Cable (m)','LT Insulator','LT Cross Arm','LT Fitting and Fixture','Earth Wire (m)','GI Wire (m)','Nut Bolt Set','Stay Rod and Plate','MS Bracket','Service Cable (m)','Meter Box','Distribution Box (DB)','GI Pipe (m)','HDPE Pipe (m)','DI Pipe (m)','uPVC Pipe (m)','Gate Valve','Sluice Valve','NRV','Air Valve','Elbow Fitting','Tee Fitting','Reducer Fitting','Flange and Gasket','Ferrule','Water Meter','RCC Pipe (m)','SW Pipe (m)','uPVC Sewer Pipe (m)','Manhole Cover (CI)','Manhole Frame','Precast Manhole Ring','Cement Bag','Sand (MT)','Grit (MT)','Brick','MDPE Pipe (m)','Steel Pipe (m)','Ball Valve','Regulator','Gas Coupling','Tee (Gas)','Elbow (Gas)','Gas Meter','PE Fitting','Casing Pipe (m)','Diesel (Liter)','Engine Oil (Liter)','Jaw Plate','Toggle Plate','Conveyor Belt (m)','Screen Mesh','Bearing Set','V-Belt','Grease (Kg)','Stone (MT)','Aggregate (MT)','Steel Rod (Kg)','Shuttering Plate','Safety Helmet','Safety Belt','Gloves (Pair)','Safety Shoes (Pair)','Other'];
-function buildMatOpts() {
-var html = '';for (var i=0;i<MATS.length;i++) html += '<option>'+MATS[i]+'</option>';return html;
-}
-document.getElementById('o-mat').innerHTML = buildMatOpts();document.getElementById('os-mat').innerHTML = buildMatOpts();document.getElementById('hdr-date').textContent = new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-(function(){
-var els = document.querySelectorAll('input[type=date]');var td = new Date().toISOString().split('T')[0];
-for(var i=0;i<els.length;i++) els[i].value = td;var mel = document.getElementById('sal-month');
-if(mel) mel.value = td.slice(0,7);
-})();
-function tv(){return new Date().toISOString().split('T')[0];}
-function fd(d){if(!d)return '--';try{return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});}catch(e){return d;}}
-function ic(n){return (n||'').trim().split(' ').map(function(w){return w[0]||'';}).join('').toUpperCase().slice(0,2)||'?';}
-function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(function(){t.style.display='none';},2600);}
-function inr(n){return 'Rs.'+Math.round(n||0).toLocaleString('en-IN');}
-function goTo(id,btn){
-var nbs=document.querySelectorAll('.nb');
-for(var i=0;i<nbs.length;i++) nbs[i].classList.remove('act');
-btn.classList.add('act');var secs=document.querySelectorAll('.sec');
-for(var i=0;i<secs.length;i++) secs[i].classList.remove('vis');document.getElementById('sec-'+id).classList.add('vis');
-if(id==='store') refStore();
-if(id==='order'){refSupDrop();refOrdList();}
-if(id==='site'){refDispDrop();refDrvDrop('d-drv');}
-if(id==='invoice') refClDrop('inv-cl');
-if(id==='boss') refBoss();
-if(id==='wa'){refClDrop('wa-pc');refWARecip();}
-if(id==='salary'){refWrkDrop();refSalList();}
-if(id==='expense'){refPaidDrop();refExpList('all');}
-if(id==='project'){refClDrop('pr-cl');refIncDrop();refProjList('all');}
-if(id==='vehicle'){refVehDrop();refDrvDrop('vl-drv');refVLogList();}
-if(id==='payment'){refClDrop('pay-cl');refPayList();}
-if(id==='sub'){refSubDrop();fSub('subs',document.querySelector('#sec-sub .tbar .tb'));}
-if(id==='runbill'){refClDrop('rb-cl');refRunBillList();}
-if(id==='labour') refLabourList();
-if(id==='matrecon') refMatRecon();
-if(id==='checklist') refChecklist();
-}
-function addPerson(){
-var nm=document.getElementById('p-name').value.trim();var mb=document.getElementById('p-mobile').value.trim().replace(/\s/g,'');
-if(!nm||!mb){toast('Naam aur mobile bharo!');return;}
-people.push({id:'P'+Date.now(),name:nm,mobile:mb,email:document.getElementById('p-email').value.trim(),role:document.getElementById('p-role').value,dept:document.getElementById('p-dept').value,wage:Number(document.getElementById('p-wage').value)||0,join:document.getElementById('p-join').value});document.getElementById('p-name').value='';document.getElementById('p-mobile').value='';document.getElementById('p-email').value='';document.getElementById('p-wage').value='';
-renderPpl('all');
-saveData();
-toast('Added: '+nm);
-}
-function renderPpl(f){
-var list=f==='all'?people:people.filter(function(p){return p.role===f;});
-if(!list.length){document.getElementById('ppl-list').innerHTML='<div class="es">'+(f==='all'?'Koi log nahi -- add karo':'Koi nahi')+'</div>';return;}
-var html='';
-for(var i=0;i<list.length;i++){
-var p=list[i];var idx=people.indexOf(p)%AVC.length;var bg=AVC[idx][0], col=AVC[idx][1];
-html+='<div style="display:flex;align-items:center;gap:10px;padding:10px0;border-bottom:1pxsolid#f5f5f5">';
-html+='<div style="width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;background:'+bg+';color:'+col+'">'+ic(p.name)+'</div>';
-html+='<div style="flex:1"><div style="font-size:13px;font-weight:700">'+p.name+'</div>';
-html+='<div style="font-size:11px;color:var(--tx2)"><span class="bdg bg-b">'+p.role+'</span> '+p.dept+' +'+p.mobile+(p.wage?' | Rs.'+p.wage+'/day':'')+'</div></div>';
-html+='<div style="display:flex;gap:5px;flex-shrink:0">';
-html+='<button class="bsm bw-btn" onclick="window.open(\'https://wa.me/'+p.mobile+'\',\'_blank\')"><i class="ti ti-brand-whatsapp"></i></button>';
-if(p.email) html+='<button class="bsm bg-btn" onclick="window.open(\'mailto:'+p.email+'\',\'_blank\')"><i class="ti ti-mail"></i></button>';
-html+='<button class="bsm br-btn" onclick="rmPerson(\''+p.id+'\')"><i class="ti ti-trash"></i></button>';
-html+='</div></div>';
-}
-document.getElementById('ppl-list').innerHTML=html;
-}
-function fppl(f,btn){var bs=document.querySelectorAll('#pf-bar .tb');for(var i=0;i<bs.length;i++)bs[i].classList.remove('act');btn.classList.add('act');renderPpl(f);}
-function rmPerson(id){if(!confirm('Remove?'))return;people=people.filter(function(p){return p.id!==id;});renderPpl('all');}
-function refSupDrop(){
-var s=people.filter(function(p){return p.role==='supplier';});var h='<option value="">-- Select Supplier --</option>';
-for(var i=0;i<s.length;i++) h+='<option value="'+s[i].id+'">'+s[i].name+'</option>';document.getElementById('o-sup').innerHTML=h;
-}
-function refClDrop(id){
-var c=people.filter(function(p){return p.role==='client';});var h='<option value="">-- Select Client --</option>';
-for(var i=0;i<c.length;i++) h+='<option value="'+c[i].id+'">'+c[i].name+'</option>';document.getElementById(id).innerHTML=h;
-}
-function refWrkDrop(){
-var roles=['worker','supervisor','site_incharge','site_engineer','driver'];var w=people.filter(function(p){return roles.indexOf(p.role)>=0;});var h='<option value="">-- Select Worker --</option>';
-for(var i=0;i<w.length;i++) h+='<option value="'+w[i].id+'">'+w[i].name+' ('+w[i].role+(w[i].wage?', Rs.'+w[i].wage+'/day':'')+')</option>';document.getElementById('sal-wrk').innerHTML=h;
-}
-function refPaidDrop(){
-var h='<option value="">-- Select --</option>';
-for(var i=0;i<people.length;i++) h+='<option value="'+people[i].id+'">'+people[i].name+'</option>';document.getElementById('ex-paid').innerHTML=h;
-}
-function refIncDrop(){
-var roles=['site_incharge','site_engineer','supervisor'];var s=people.filter(function(p){return roles.indexOf(p.role)>=0;});var h='<option value="">-- Select --</option>';
-for(var i=0;i<s.length;i++) h+='<option value="'+s[i].id+'">'+s[i].name+' ('+s[i].role+')</option>';document.getElementById('pr-inc').innerHTML=h;
-}
-function refDrvDrop(elId){
-var d=people.filter(function(p){return p.role==='driver'||p.role==='supervisor';});var h='<option value="">-- Select --</option>';
-for(var i=0;i<d.length;i++) h+='<option value="'+d[i].id+'">'+d[i].name+' (+'+d[i].mobile+')</option>';document.getElementById(elId).innerHTML=h;
-}
-function refVehDrop(){
-var h='<option value="">-- Select Vehicle --</option>';
-for(var i=0;i<vehicles.length;i++) h+='<option value="'+vehicles[i].id+'">'+vehicles[i].name+' ('+vehicles[i].no+')</option>';document.getElementById('vl-veh').innerHTML=h;
-}
-function placeOrder(){
-var sId=document.getElementById('o-sup').value;var matSel=document.getElementById('o-mat').value;var mat=matSel==='Other'?document.getElementById('o-custom').value.trim():matSel;var qty=Number(document.getElementById('o-qty').value);
-if(!mat||!qty){toast('Material aur quantity bharo!');return;}
-var sup=null;for(var i=0;i<people.length;i++)if(people[i].id===sId){sup=people[i];break;}
-if(!sup)sup={name:'--',mobile:'',email:''};var o={id:'ORD-'+(orders.length+1),mat:mat,qty:qty,unit:document.getElementById('o-unit').value,rate:Number(document.getElementById('o-rate').value)||0,supplier:sup.name,supMobile:sup.mobile,supEmail:sup.email,supId:sId,dept:document.getElementById('o-dept').value,orderDate:document.getElementById('o-date').value,deliveryDate:document.getElementById('o-del').value,notes:document.getElementById('o-notes').value,status:'Pending'};
-orders.push(o);refOrdList();toast('Order placed: '+o.id);
-}
-function refOrdList(f){
-if(!f)f='all';var list=f==='all'?orders:orders.filter(function(o){return o.status===f;});var html='';
-for(var i=0;i<list.length;i++){
-var o=list[i];
-html+='<tr><td><span class="bdg bg-b">'+o.id+'</span></td><td>'+o.mat+'</td><td>'+o.supplier+'</td><td>'+o.qty+' '+o.unit+'</td><td style="font-size:11px">'+o.dept+'</td><td style="font-size:11px">'+fd(o.deliveryDate)+'</td>';
-html+='<td><span class="bdg '+(o.status==='Received'?'bg-g':'bg-am')+'">'+o.status+'</span></td>';
-html+='<td>'+(o.status==='Pending'?'<button class="bsm bb-btn" onclick="recvOrd(\''+o.id+'\')">Receive</button>':'OK')+'</td></tr>';
-}
-document.getElementById('ord-tb').innerHTML=html||'<tr><td colspan="8" class="es">Koi order nahi</td></tr>';
-}
-function fOrds(f,btn){var bs=document.querySelectorAll('#sec-order .tbar .tb');for(var i=0;i<bs.length;i++)bs[i].classList.remove('act');btn.classList.add('act');refOrdList(f);}
-function recvOrd(id){
-var o=null;for(var i=0;i<orders.length;i++)if(orders[i].id===id){o=orders[i];break;}
-if(!o)return;
-o.status='Received';var k=o.mat+'||'+o.dept;
-if(!store[k])store[k]={mat:o.mat,dept:o.dept,unit:o.unit,total:0,dispatched:0,source:'Order Received'};
-store[k].total+=o.qty;
-movements.push({date:tv(),mat:o.mat,dept:o.dept,type:'in',qty:o.qty,unit:o.unit,by:'Supplier: '+o.supplier,loc:'Store',bal:store[k].total-store[k].dispatched});
-refOrdList();toast(o.mat+' store mein aaya!');
-}
-function sendPO(ch){
-var sId=document.getElementById('o-sup').value;var matSel=document.getElementById('o-mat').value;var mat=matSel==='Other'?document.getElementById('o-custom').value:matSel;var qty=document.getElementById('o-qty').value;var unit=document.getElementById('o-unit').value;var rate=Number(document.getElementById('o-rate').value)||0;var del=document.getElementById('o-del').value;var notes=document.getElementById('o-notes').value;var sup=null;for(var i=0;i<people.length;i++)if(people[i].id===sId){sup=people[i];break;}
-if(!sup){toast('Supplier select karo!');return;}
-if(!mat||!qty){toast('Material aur quantity bharo!');return;}
-var poNo='PO-'+(orders.length+1);var total=Number(qty)*rate;var txt='BS Infra -- PURCHASE ORDER\n========================\nPO No: '+poNo+'\nDate: '+fd(tv())+'\n========================\nSupplier: '+sup.name+'\n\nMaterial: '+mat+'\nQty: '+qty+' '+unit+'\nRate: Rs.'+rate.toLocaleString('en-IN')+' per '+unit+'\nTotal: Rs.'+total.toLocaleString('en-IN')+'\n\nDelivery: '+(fd(del)||'ASAP')+'\nDeliver To: BS Infra Store\n'+(notes?'Instructions: '+notes+'\n':'')+'\n========================\nPlease confirm this order.\nBS Infra Construction';document.getElementById('po-txt').textContent=txt;document.getElementById('po-prev').style.display='block';var wl=document.getElementById('po-wa-l');
-wl.href='https://wa.me/'+sup.mobile+'?text='+encodeURIComponent(txt);
-wl.style.display='block';var el=document.getElementById('po-em-l');
-if(sup.email){
-var sub='Purchase Order '+poNo+' -- BS Infra';var body='Dear '+sup.name+',\n\nPO No: '+poNo+'\nMaterial: '+mat+'\nQty: '+qty+' '+unit+'\nRate: Rs.'+rate+' per '+unit+'\nTotal: Rs.'+total+'\nDelivery: '+(fd(del)||'ASAP')+(notes?'\nInstructions: '+notes:'')+'\n\nPlease confirm.\n\nBS Infra Construction';
-el.href='mailto:'+sup.email+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
-el.style.display='block';
-} else {el.style.display='none';if(ch==='email')toast('Supplier email People tab mein add karo!');}
-}
-function addOS(){
-var matSel=document.getElementById('os-mat').value;var mat=matSel==='Other'?document.getElementById('os-custom').value.trim():matSel;var qty=Number(document.getElementById('os-qty').value);var dept=document.getElementById('os-dept').value;
-if(!mat||!qty){toast('Material aur quantity bharo!');return;}
-var k=mat+'||'+dept;
-if(!store[k])store[k]={mat:mat,dept:dept,unit:document.getElementById('os-unit').value,total:0,dispatched:0,source:'Opening Stock'};
-store[k].total+=qty;
-movements.push({date:tv(),mat:mat,dept:dept,type:'in',qty:qty,unit:store[k].unit,by:'Opening Stock',loc:'Store',bal:store[k].total-store[k].dispatched});document.getElementById('os-qty').value='';document.getElementById('os-custom').value='';
-refStore();toast(mat+' ('+qty+') add ho gaya!');
-}
-function refStore(){
-var keys=Object.keys(store);var ok=0,lw=0,ou=0,alts='',rows='';
-for(var i=0;i<keys.length;i++){
-var k=keys[i],s=store[k];var bal=s.total-s.dispatched;var pct=s.total>0?bal/s.total:0;var st,cls;
-if(bal===0){st='Out';cls='bg-r';ou++;}
-else if(pct<0.25){st='Low';cls='bg-am';lw++;alts+='<div class="al al-am"><i class="ti ti-alert-circle"></i> '+s.mat+' ('+s.dept+') -- sirf '+bal+' '+s.unit+'!</div>';}
-else{st='OK';cls='bg-g';ok++;}
-rows+='<tr><td>'+s.mat+'</td><td style="font-size:11px">'+s.dept+'</td>';
-rows+='<td><span class="bdg '+(s.source==='Opening Stock'?'bg-pu':'bg-b')+'" style="font-size:10px">'+s.source+'</span></td>';
-rows+='<td>'+s.total+' '+s.unit+'</td><td>'+s.dispatched+'</td>';
-rows+='<td style="font-weight:700;color:'+(bal<5?'#c0392b':'inherit')+'">'+bal+' '+s.unit+'</td>';
-rows+='<td><span class="bdg '+cls+'">'+st+'</span></td>';
-rows+='<td><button class="bsm bb-btn" onclick="showMatHist(\''+s.mat+'\')">History</button></td></tr>';
-}
-document.getElementById('sm-t').textContent=keys.length;document.getElementById('sm-ok').textContent=ok;document.getElementById('sm-lw').textContent=lw;document.getElementById('sm-ou').textContent=ou;document.getElementById('store-alerts').innerHTML=alts;document.getElementById('store-tb').innerHTML=rows||'<tr><td colspan="8" class="es">Store khali</td></tr>';
-refMovFilter();renderMov(movements);
-}
-function refMovFilter(){
-var mats=[];
-for(var i=0;i<movements.length;i++){if(mats.indexOf(movements[i].mat)<0)mats.push(movements[i].mat);}
-var h='<option value="">-- All Materials --</option>';
-for(var i=0;i<mats.length;i++) h+='<option value="'+mats[i]+'">'+mats[i]+'</option>';document.getElementById('mov-filter').innerHTML=h;
-}
-function renderMov(list){
-var html='';var rev=list.slice().reverse();
-for(var i=0;i<rev.length;i++){
-var m=rev[i];var clr=m.type==='in'?'#1D9E75':'#E24B4A';var typ=m.type==='in'?'IN (Aaya)':'OUT (Gaya)';var qtyStr=(m.type==='in'?'+':'-')+m.qty+' '+m.unit;
-html+='<tr>';
-html+='<td style="font-size:11px">'+fd(m.date)+'</td>';
-html+='<td style="font-weight:600">'+m.mat+'</td>';
-html+='<td><span class="bdg '+(m.type==='in'?'bg-g':'bg-r')+'" style="font-size:10px">'+typ+'</span></td>';
-html+='<td style="font-weight:700;color:'+clr+'">'+qtyStr+'</td>';
-html+='<td style="font-size:12px">'+m.by+'</td>';
-html+='<td style="font-size:11px;color:#6b7280">'+m.loc+'</td>';
-html+='<td style="font-weight:700">'+m.bal+' '+m.unit+'</td>';
-html+='</tr>';
-}
-document.getElementById('mov-tb').innerHTML=html||'<tr><td colspan="7" class="es">Koi movement nahi</td></tr>';
-}
-function fMov(f,btn){
-var bs=document.querySelectorAll('#sec-store .tbar .tb');for(var i=0;i<bs.length;i++)bs[i].classList.remove('act');btn.classList.add('act');document.getElementById('mov-filter').value='';var list=f==='all'?movements:movements.filter(function(m){return m.type===f;});
-renderMov(list);
-}
-function fMovMat(){
-var mat=document.getElementById('mov-filter').value;var list=mat?movements.filter(function(m){return m.mat===mat;}):movements;
-renderMov(list);
-}
-function showMatHist(mat){
-document.getElementById('mov-filter').value=mat;fMovMat();var el=document.getElementById('mov-tb');
-if(el) el.closest('.card').scrollIntoView({behavior:'smooth'});
-}
-function refDispDrop(){
-var keys=Object.keys(store).filter(function(k){return (store[k].total-store[k].dispatched)>0;});var h='<option value="">-- Select --</option>';
-for(var i=0;i<keys.length;i++){var s=store[keys[i]];h+='<option value="'+keys[i]+'">'+s.mat+' ('+s.dept+') -- '+(s.total-s.dispatched)+' '+s.unit+'</option>';}
-document.getElementById('d-mat').innerHTML=h;
-}
-function showAvail(){
-var k=document.getElementById('d-mat').value;
-if(!k){document.getElementById('d-avail').value='';return;}
-var s=store[k];document.getElementById('d-avail').value=(s.total-s.dispatched)+' '+s.unit;
-}
-function doDispatch(){
-var k=document.getElementById('d-mat').value;var qty=Number(document.getElementById('d-qty').value);var loc=document.getElementById('d-loc').value;
-if(!k||!qty||!loc){toast('Sab fields bharo!');return;}
-var s=store[k];var avail=s.total-s.dispatched;
-if(qty>avail){toast('Sirf '+avail+' '+s.unit+' available!');return;}
-var dId=document.getElementById('d-drv').value;var drv=null;for(var i=0;i<people.length;i++)if(people[i].id===dId){drv=people[i];break;}
-if(!drv)drv={name:'--',mobile:''};
-s.dispatched+=qty;var dt=document.getElementById('d-date').value||tv();
-movements.push({date:dt,mat:s.mat,dept:s.dept,type:'out',qty:qty,unit:s.unit,by:drv.name,loc:loc,bal:s.total-s.dispatched});
-dispatches.push({mat:s.mat,dept:s.dept,loc:loc,qty:qty,unit:s.unit,date:dt,driverName:drv.name,driverMobile:drv.mobile});var rows='';
-for(var i=dispatches.length-1;i>=0;i--){
-var d=dispatches[i];
-rows+='<tr><td>'+d.mat+'</td><td style="font-size:11px">'+d.loc+'</td><td>'+d.qty+' '+d.unit+'</td><td style="font-size:11px">'+d.dept+'</td><td style="font-size:11px">'+d.driverName+'</td><td style="font-size:11px">'+d.date+'</td></tr>';
-}
-document.getElementById('disp-tb').innerHTML=rows;
-refDispDrop();toast('Dispatch ho gaya!');
-}
-function dispWA(){
-var k=document.getElementById('d-mat').value;var qty=document.getElementById('d-qty').value;var loc=document.getElementById('d-loc').value;var dId=document.getElementById('d-drv').value;var drv=null;for(var i=0;i<people.length;i++)if(people[i].id===dId){drv=people[i];break;}
-if(!drv){toast('Driver select karo!');return;}
-var s=store[k]||{mat:'Material',unit:''};var msg='BS Infra -- Dispatch Order\n=================\nDriver: '+drv.name+'\nDate: '+fd(document.getElementById('d-date').value)+'\n\nMaterial: '+s.mat+'\nQty: '+qty+' '+s.unit+'\nLocation: '+loc+'\n\nPahunchne ke baad confirm karein.\n-- BS Infra';document.getElementById('d-wa-t').textContent=msg;document.getElementById('d-wa-d').style.display='block';document.getElementById('d-wa-l').href='https://wa.me/'+drv.mobile+'?text='+encodeURIComponent(msg);
-}
-function addInvRow(){
-invRowCnt++;var d=document.createElement('div');d.className='r3 inv-row';d.style.marginBottom='8px';
-d.innerHTML='<div class="fg"><label>Description</label><input class="inv-d" placeholder="Item '+invRowCnt+'"></div><div class="fg"><label>Qty</label><input type="number" class="inv-q" placeholder="1" min="0" oninput="calcInv()"></div><div class="fg"><label>Rate (Rs.)</label><input type="number" class="inv-r" placeholder="0" min="0" oninput="calcInv()"></div>';document.getElementById('inv-items').appendChild(d);
-}
-function calcInv(){
-var rows=document.querySelectorAll('.inv-row');var sub=0;
-for(var i=0;i<rows.length;i++) sub+=(Number(rows[i].querySelector('.inv-q').value)||0)*(Number(rows[i].querySelector('.inv-r').value)||0);var gst=Number(document.getElementById('inv-gst').value)/100;var tot=Math.round(sub*(1+gst));document.getElementById('inv-tot').value=inr(tot);return {sub:sub,gst:gst,tot:tot};
-}
-function genInv(){
-var cId=document.getElementById('inv-cl').value;var cl=null;for(var i=0;i<people.length;i++)if(people[i].id===cId){cl=people[i];break;}
-if(!cl)cl={name:'Client',mobile:'',email:''};var proj=document.getElementById('inv-proj').value||'Infrastructure Work';var per=document.getElementById('inv-per').value||'--';var no='INV-'+Date.now().toString().slice(-5);var res=calcInv();var sub=res.sub,gst=res.gst,tot=res.tot;var rows=document.querySelectorAll('.inv-row');var rowHtml='';
-for(var i=0;i<rows.length;i++){
-var desc=rows[i].querySelector('.inv-d').value||'Item '+(i+1);var qty=Number(rows[i].querySelector('.inv-q').value)||0;var rate=Number(rows[i].querySelector('.inv-r').value)||0;
-if(qty>0||rate>0) rowHtml+='<tr><td style="padding:8px">'+desc+'</td><td style="padding:8px;text-align:center">'+qty+'</td><td style="padding:8px;text-align:right">'+inr(rate)+'</td><td style="padding:8px;text-align:right;font-weight:700">'+inr(qty*rate)+'</td></tr>';
-}
-var gstRow=gst>0?'<div style="font-size:12px;color:#6b7280;margin-bottom:6px">GST ('+Math.round(gst*100)+'%): '+inr(sub*gst)+'</div>':'';var boxHtml='<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;padding-bottom:14px;border-bottom:2pxsolid#eee">'
-+'<div><div style="font-size:22px;font-weight:900;color:var(--g)">INVOICE</div>'
-+'<div style="font-size:11px;color:#6b7280">No: '+no+' | Date: '+fd(document.getElementById('inv-date').value)+'</div></div>'
-+'<div style="text-align:right"><div style="font-size:16px;font-weight:800">BS Infra</div><div style="font-size:11px;color:#6b7280">Infrastructure Construction</div></div></div>'
-+'<div style="display:grid;grid-template-columns:1fr1fr;gap:12px;margin-bottom:12px">'
-+'<div><div style="font-size:10px;font-weight:700;color:#6b7280;text-transform:uppercase;margin-bottom:3px">Bill To</div><div style="font-size:13px;font-weight:700">'+cl.name+'</div></div>'
-+'<div><div style="font-size:10px;font-weight:700;color:#6b7280;text-transform:uppercase;margin-bottom:3px">Project</div><div style="font-size:12px;font-weight:600">'+proj+'</div><div style="font-size:11px;color:#6b7280">'+per+'</div></div></div>'
-+'<table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th style="text-align:left;padding:9px8px;border-bottom:2pxsolid#eee;color:#6b7280;font-size:11px">Description</th><th style="text-align:center;padding:9px8px;border-bottom:2pxsolid#eee;color:#6b7280;font-size:11px">Qty</th><th style="text-align:right;padding:9px8px;border-bottom:2pxsolid#eee;color:#6b7280;font-size:11px">Rate</th><th style="text-align:right;padding:9px8px;border-bottom:2pxsolid#eee;color:#6b7280;font-size:11px">Amount</th></tr></thead><tbody>'+rowHtml+'</tbody></table>'
-+'<div style="border-top:2pxsolid#eee;padding-top:10px;text-align:right;margin-top:10px">'
-+'<div style="font-size:12px;color:#6b7280;margin-bottom:3px">Subtotal: '+inr(sub)+'</div>'+gstRow
-+'<div style="font-size:18px;font-weight:800;color:var(--g)">Total: '+inr(tot)+'</div></div>'
-+'<div style="margin-top:12px;padding-top:10px;border-top:1pxsolid#f0f0f0;font-size:11px;color:#9ca3af">Payment due within 30 days. -- BS Infra Construction</div>';var box=document.getElementById('inv-box');
-box.innerHTML=boxHtml;
-box.dataset.cm=cl.mobile;box.dataset.ce=cl.email||'';box.dataset.no=no;box.dataset.tot=tot;box.dataset.cl=cl.name;box.dataset.proj=proj;document.getElementById('inv-prev').style.display='block';
-}
-function invWA(){
-var b=document.getElementById('inv-box');if(!b.dataset.cm){toast('Client mobile nahi hai!');return;}
-var msg='BS Infra -- INVOICE\n=================\nNo: '+b.dataset.no+'\nClient: '+b.dataset.cl+'\nProject: '+b.dataset.proj+'\n\nTotal: '+inr(b.dataset.tot)+'\n\n30 din mein payment karein.\n-- BS Infra';document.getElementById('inv-wa-t').textContent=msg;document.getElementById('inv-wa-d').style.display='block';document.getElementById('inv-wa-l').href='https://wa.me/'+b.dataset.cm+'?text='+encodeURIComponent(msg);
-}
-function invEmail(){
-var b=document.getElementById('inv-box');if(!b.dataset.ce){toast('Client email People tab mein add karo!');return;}
-var sub='Invoice '+b.dataset.no+' -- BS Infra';var body='Dear '+b.dataset.cl+',\n\nInvoice No: '+b.dataset.no+'\nProject: '+b.dataset.proj+'\nTotal: Rs.'+Number(b.dataset.tot).toLocaleString('en-IN')+'\n\nKindly pay within 30 days.\n\nBS Infra Construction';var txt='To: '+b.dataset.ce+'\nSubject: '+sub+'\n\n'+body;document.getElementById('inv-em-t').textContent=txt;document.getElementById('inv-em-d').style.display='block';document.getElementById('inv-em-l').href='mailto:'+b.dataset.ce+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
-}
-function calcSal(){
-var days=Number(document.getElementById('sal-days').value)||0;var wage=Number(document.getElementById('sal-wage').value)||0;var ot=Number(document.getElementById('sal-ot').value)||0;var adv=Number(document.getElementById('sal-adv').value)||0;var ded=Number(document.getElementById('sal-ded').value)||0;var net=Math.round((days*wage)+(ot*wage*1.5)-adv-ded);document.getElementById('sal-net').value=inr(net);return net;
-}
-function saveSal(){
-var wId=document.getElementById('sal-wrk').value;var wrk=null;for(var i=0;i<people.length;i++)if(people[i].id===wId){wrk=people[i];break;}
-if(!wrk){toast('Worker select karo!');return;}
-var net=calcSal();var rec={id:'SAL-'+(salRecs.length+1),wId:wId,wName:wrk.name,wMobile:wrk.mobile,month:document.getElementById('sal-month').value,days:Number(document.getElementById('sal-days').value)||0,wage:Number(document.getElementById('sal-wage').value)||0,ot:Number(document.getElementById('sal-ot').value)||0,adv:Number(document.getElementById('sal-adv').value)||0,ded:Number(document.getElementById('sal-ded').value)||0,net:net,note:document.getElementById('sal-note').value};
-salRecs.push(rec);refSalList();toast('Salary record ho gaya!');
-}
-function refSalList(){
-var tp=0,ta=0,ws=[];
-for(var i=0;i<salRecs.length;i++){tp+=salRecs[i].net;ta+=salRecs[i].adv;if(ws.indexOf(salRecs[i].wId)<0)ws.push(salRecs[i].wId);}
-document.getElementById('sal-tp').textContent=inr(tp);document.getElementById('sal-ta').textContent=inr(ta);document.getElementById('sal-tc').textContent=salRecs.length;document.getElementById('sal-tw').textContent=ws.length;var html='';
-for(var i=salRecs.length-1;i>=0;i--){
-var r=salRecs[i];
-html+='<tr><td>'+r.wName+'</td><td style="font-size:11px">'+r.month+'</td><td>'+r.days+(r.ot>0?' +'+r.ot+'OT':'')+'</td><td>'+inr(r.wage)+'</td><td style="color:var(--am)">'+inr(r.adv)+'</td><td style="font-weight:700;color:var(--g)">'+inr(r.net)+'</td><td><button class="bsm bw-btn" onclick="salSlip(\''+r.id+'\')"><i class="ti ti-brand-whatsapp"></i></button></td></tr>';
-}
-document.getElementById('sal-tb').innerHTML=html||'<tr><td colspan="7" class="es">Koi record nahi</td></tr>';
-}
-function salWA(){
-var wId=document.getElementById('sal-wrk').value;var wrk=null;for(var i=0;i<people.length;i++)if(people[i].id===wId){wrk=people[i];break;}
-if(!wrk){toast('Worker select karo!');return;}
-var net=calcSal();var msg='BS Infra -- Salary Slip\n=================\nName: '+wrk.name+'\nMonth: '+document.getElementById('sal-month').value+'\n\nDays: '+document.getElementById('sal-days').value+'\nWage/Day: Rs.'+document.getElementById('sal-wage').value+'\nAdvance: Rs.'+document.getElementById('sal-adv').value+'\n\nNet Payable: '+inr(net)+'\n\n-- BS Infra Construction';document.getElementById('sal-wa-t').textContent=msg;document.getElementById('sal-wa-d').style.display='block';document.getElementById('sal-wa-l').href='https://wa.me/'+wrk.mobile+'?text='+encodeURIComponent(msg);
-}
-function salSlip(id){
-var r=null;for(var i=0;i<salRecs.length;i++)if(salRecs[i].id===id){r=salRecs[i];break;}
-if(!r)return;var msg='BS Infra -- Salary Slip\n=================\nName: '+r.wName+'\nMonth: '+r.month+'\nDays: '+r.days+(r.ot>0?' +'+r.ot+' OT':'')+'\nWage/Day: '+inr(r.wage)+'\nAdvance: '+inr(r.adv)+'\nDeduction: '+inr(r.ded)+'\n\nNet Payable: '+inr(r.net)+(r.note?'\nNote: '+r.note:'');
-window.open('https://wa.me/'+r.wMobile+'?text='+encodeURIComponent(msg),'_blank');
-}
-function addExp(){
-var amt=Number(document.getElementById('ex-amt').value);
-if(!amt){toast('Amount bharo!');return;}
-var pId=document.getElementById('ex-paid').value;var paid='--';for(var i=0;i<people.length;i++)if(people[i].id===pId){paid=people[i].name;break;}
-expenses.push({id:'EX-'+(expenses.length+1),date:document.getElementById('ex-date').value,cat:document.getElementById('ex-cat').value,amt:amt,dept:document.getElementById('ex-dept').value,desc:document.getElementById('ex-desc').value,paidBy:paid});document.getElementById('ex-amt').value='';document.getElementById('ex-desc').value='';
-refExpList('all');toast('Expense add ho gaya!');
-}
-function refExpList(f){
-var today=tv();var month=today.slice(0,7);var list=f==='all'?expenses:expenses.filter(function(e){return e.cat===f;});var tot=0,tod=0,mon=0;
-for(var i=0;i<expenses.length;i++){tot+=expenses[i].amt;if(expenses[i].date===today)tod+=expenses[i].amt;if(expenses[i].date&&expenses[i].date.slice(0,7)===month)mon+=expenses[i].amt;}
-document.getElementById('ex-tot').textContent=inr(tot);document.getElementById('ex-tod').textContent=inr(tod);document.getElementById('ex-mon').textContent=inr(mon);document.getElementById('ex-cnt').textContent=expenses.length;var html='';
-for(var i=list.length-1;i>=0;i--){
-var e=list[i];
-html+='<tr><td style="font-size:11px">'+fd(e.date)+'</td><td><span class="bdg bg-am" style="font-size:10px">'+e.cat+'</span></td><td style="font-size:11px">'+(e.desc||'--')+'</td><td style="font-size:11px">'+e.dept+'</td><td style="font-size:11px">'+e.paidBy+'</td><td style="font-weight:700;color:var(--r)">'+inr(e.amt)+'</td></tr>';
-}
-document.getElementById('exp-tb').innerHTML=html||'<tr><td colspan="6" class="es">Koi expense nahi</td></tr>';
-}
-function fExp(f,btn){var bs=document.querySelectorAll('#sec-expense .tbar .tb');for(var i=0;i<bs.length;i++)bs[i].classList.remove('act');btn.classList.add('act');refExpList(f);}
-function addProject(){
-var nm=document.getElementById('pr-name').value.trim();if(!nm){toast('Project naam bharo!');return;}
-var cId=document.getElementById('pr-cl').value;var clName='--';for(var i=0;i<people.length;i++)if(people[i].id===cId){clName=people[i].name;break;}
-var iId=document.getElementById('pr-inc').value;var incName='--';for(var i=0;i<people.length;i++)if(people[i].id===iId){incName=people[i].name;break;}
-var end=document.getElementById('pr-end').value;var pct=Number(document.getElementById('pr-pct').value)||0;var status=pct>=100?'Completed':(end&&end<tv()?'Delayed':'Active');
-projects.push({id:'PRJ-'+(projects.length+1),name:nm,client:clName,dept:document.getElementById('pr-dept').value,incharge:incName,start:document.getElementById('pr-start').value,end:end,val:Number(document.getElementById('pr-val').value)||0,pct:pct,desc:document.getElementById('pr-desc').value,status:status});document.getElementById('pr-name').value='';document.getElementById('pr-desc').value='';
-refProjList('all');toast('Project add ho gaya!');
-}
-function refProjList(f){
-var list=f==='all'?projects:projects.filter(function(p){return p.status===f;});
-if(!list.length){document.getElementById('proj-list').innerHTML='<div class="es">Koi project nahi</div>';return;}
-var html='';
-for(var i=0;i<list.length;i++){
-var p=list[i];var cls=p.status==='Completed'?'bg-g':p.status==='Delayed'?'bg-r':'bg-b';var dl=p.end?Math.ceil((new Date(p.end)-new Date())/(86400000)):null;var dlStr=dl!==null?(dl<0?Math.abs(dl)+' din late':dl+' din left'):'';var barColor=p.pct>=100?'var(--g)':(p.status==='Delayed'?'var(--r)':'var(--b)');
-html+='<div class="card" style="margin-bottom:10px">';
-html+='<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">';
-html+='<div><div style="font-size:14px;font-weight:700">'+p.name+'</div>';
-html+='<div style="font-size:11px;color:var(--tx2)">'+p.dept+' | Client: '+p.client+' | Incharge: '+p.incharge+'</div></div>';
-html+='<span class="bdg '+cls+'">'+p.status+'</span></div>';
-html+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">';
-html+='<div class="pbb" style="flex:1"><div class="pbf" style="width:'+p.pct+'%;background:'+barColor+'"></div></div>';
-html+='<span style="font-size:13px;font-weight:700">'+p.pct+'%</span></div>';
-html+='<div style="display:grid;grid-template-columns:1fr1fr1fr;gap:8px;font-size:11px;color:var(--tx2)">';
-html+='<div>Start: '+fd(p.start)+'</div><div>End: '+fd(p.end)+(dlStr?' ('+dlStr+')':'')+'</div><div>Value: '+inr(p.val)+'</div></div>';
-if(p.desc) html+='<div style="margin-top:8px;font-size:11px;color:var(--tx2)">'+p.desc+'</div>';
-html+='<div style="margin-top:10px;display:flex;gap:6px">';
-html+='<button class="bsm bb-btn" onclick="updProj(\''+p.id+'\')">Update %</button>';
-html+='<button class="bsm br-btn" onclick="rmProj(\''+p.id+'\')"><i class="ti ti-trash"></i></button></div></div>';
-}
-document.getElementById('proj-list').innerHTML=html;
-}
-function fProj(f,btn){var bs=document.querySelectorAll('#sec-project .tbar .tb');for(var i=0;i<bs.length;i++)bs[i].classList.remove('act');btn.classList.add('act');refProjList(f);}
-function updProj(id){var pct=prompt('Naya progress % (0-100):');if(pct===null)return;var p=null;for(var i=0;i<projects.length;i++)if(projects[i].id===id){p=projects[i];break;}if(!p)return;p.pct=Math.min(100,Math.max(0,Number(pct)||0));p.status=p.pct>=100?'Completed':(p.end&&p.end<tv()?'Delayed':'Active');refProjList('all');}
-function rmProj(id){if(!confirm('Delete?'))return;projects=projects.filter(function(p){return p.id!==id;});refProjList('all');}
-function vTab(t,btn){var bs=document.querySelectorAll('#sec-vehicle .tbar .tb');for(var i=0;i<bs.length;i++)bs[i].classList.remove('act');btn.classList.add('act');document.getElementById('v-log-form').style.display=t==='log'?'block':'none';document.getElementById('v-reg-form').style.display=t==='reg'?'block':'none';}
-function regVeh(){var nm=document.getElementById('vr-name').value.trim();if(!nm){toast('Vehicle naam bharo!');return;}vehicles.push({id:'V'+Date.now(),name:nm,no:document.getElementById('vr-no').value,type:document.getElementById('vr-type').value,dept:document.getElementById('vr-dept').value});refVehDrop();document.getElementById('vr-name').value='';document.getElementById('vr-no').value='';toast('Vehicle registered!');}
-function addVLog(){
-var vId=document.getElementById('vl-veh').value;var veh=null;for(var i=0;i<vehicles.length;i++)if(vehicles[i].id===vId){veh=vehicles[i];break;}
-if(!veh){toast('Vehicle select karo!');return;}
-var dId=document.getElementById('vl-drv').value;var drv='--';for(var i=0;i<people.length;i++)if(people[i].id===dId){drv=people[i].name;break;}
-var amt=Number(document.getElementById('vl-amt').value)||0;var fuel=Number(document.getElementById('vl-fuel').value)||0;
-vLogs.push({vId:vId,vName:veh.name+' '+veh.no,type:document.getElementById('vl-type').value,date:document.getElementById('vl-date').value,amt:amt,fuel:fuel,driver:drv,desc:document.getElementById('vl-desc').value});document.getElementById('vl-amt').value='';document.getElementById('vl-fuel').value='';document.getElementById('vl-desc').value='';
-refVLogList();toast('Log add ho gaya!');
-}
-function refVLogList(){
-var tot=0,fuel=0;for(var i=0;i<vLogs.length;i++){tot+=vLogs[i].amt;if(vLogs[i].type==='Fuel Fill')fuel+=vLogs[i].fuel;}
-document.getElementById('vl-tot').textContent=inr(tot);document.getElementById('vl-fl').textContent=Math.round(fuel)+' L';document.getElementById('vl-cnt').textContent=vLogs.length;document.getElementById('vl-vc').textContent=vehicles.length;var html='';
-for(var i=vLogs.length-1;i>=0;i--){
-var l=vLogs[i];
-html+='<tr><td style="font-size:11px">'+fd(l.date)+'</td><td style="font-size:11px">'+l.vName+'</td><td><span class="bdg bg-b" style="font-size:10px">'+l.type+'</span></td><td style="font-size:11px">'+(l.desc||'--')+'</td><td style="font-size:11px">'+(l.fuel>0?l.fuel+' L':'--')+'</td><td style="font-size:11px">'+l.driver+'</td><td style="font-weight:700;color:var(--r)">'+inr(l.amt)+'</td></tr>';
-}
-document.getElementById('vlog-tb').innerHTML=html||'<tr><td colspan="7" class="es">Koi log nahi</td></tr>';
-}
-function calcPay(){var tot=Number(document.getElementById('pay-tot').value)||0;var rec=Number(document.getElementById('pay-rec').value)||0;document.getElementById('pay-out').value=inr(Math.max(0,tot-rec));}
-function addPayment(){
-var cId=document.getElementById('pay-cl').value;var cl=null;for(var i=0;i<people.length;i++)if(people[i].id===cId){cl=people[i];break;}
-if(!cl)cl={name:'--',mobile:''};var tot=Number(document.getElementById('pay-tot').value)||0;if(!tot){toast('Amount bharo!');return;}
-var rec=Number(document.getElementById('pay-rec').value)||0;
-payments.push({id:'PAY-'+(payments.length+1),cId:cId,cName:cl.name,cMobile:cl.mobile,inv:document.getElementById('pay-inv').value,total:tot,recv:rec,out:Math.max(0,tot-rec),mode:document.getElementById('pay-mode').value,date:document.getElementById('pay-date').value});document.getElementById('pay-tot').value='';document.getElementById('pay-rec').value='';document.getElementById('pay-out').value='';document.getElementById('pay-inv').value='';
-refPayList();toast('Payment record ho gaya!');
-}
-function refPayList(){
-var ti=0,tr=0,to=0;for(var i=0;i<payments.length;i++){ti+=payments[i].total;tr+=payments[i].recv;to+=payments[i].out;}
-document.getElementById('pt-inv').textContent=inr(ti);document.getElementById('pt-rec').textContent=inr(tr);document.getElementById('pt-out').textContent=inr(to);document.getElementById('pt-cnt').textContent=payments.length;var html='';
-for(var i=payments.length-1;i>=0;i--){
-var p=payments[i];
-html+='<tr><td>'+p.cName+'</td><td style="font-size:11px">'+(p.inv||'--')+'</td><td>'+inr(p.total)+'</td><td style="color:var(--g);font-weight:700">'+inr(p.recv)+'</td><td style="color:'+(p.out>0?'var(--r)':'var(--g)')+';font-weight:700">'+inr(p.out)+'</td><td><span class="bdg bg-gray" style="font-size:10px">'+p.mode+'</span></td><td style="font-size:11px">'+fd(p.date)+'</td>';
-html+='<td>'+(p.out>0?'<button class="bsm bw-btn" onclick="payRem(\''+p.id+'\')"><i class="ti ti-brand-whatsapp"></i></button>':'OK')+'</td></tr>';
-}
-document.getElementById('pay-tb').innerHTML=html||'<tr><td colspan="8" class="es">Koi record nahi</td></tr>';
-}
-function payRemWA(){
-var cId=document.getElementById('pay-cl').value;var cl=null;for(var i=0;i<people.length;i++)if(people[i].id===cId){cl=people[i];break;}
-if(!cl){toast('Client select karo!');return;}
-var out=document.getElementById('pay-out').value||'--';var msg='BS Infra -- Payment Reminder\n=================\nDear '+cl.name+',\n\nInvoice: '+(document.getElementById('pay-inv').value||'--')+'\nOutstanding: '+out+'\n\nKripya payment jaldi karein.\n-- BS Infra';document.getElementById('pay-wa-t').textContent=msg;document.getElementById('pay-wa-d').style.display='block';document.getElementById('pay-wa-l').href='https://wa.me/'+cl.mobile+'?text='+encodeURIComponent(msg);
-}
-function payRem(id){
-var p=null;for(var i=0;i<payments.length;i++)if(payments[i].id===id){p=payments[i];break;}if(!p)return;var msg='BS Infra -- Payment Reminder\n=================\nDear '+p.cName+',\n\nInvoice: '+(p.inv||'--')+'\nTotal: '+inr(p.total)+'\nReceived: '+inr(p.recv)+'\nOutstanding: '+inr(p.out)+'\n\nKripya payment jaldi karein.\n-- BS Infra';
-window.open('https://wa.me/'+p.cMobile+'?text='+encodeURIComponent(msg),'_blank');
-}
-function waTab(t,btn){
-curWATab=t;var bs=document.querySelectorAll('#sec-wa .tbar .tb');for(var i=0;i<bs.length;i++)bs[i].classList.remove('act');btn.classList.add('act');document.getElementById('wa-daily').style.display=t==='daily'?'block':'none';document.getElementById('wa-shortage').style.display=t==='shortage'?'block':'none';document.getElementById('wa-payment').style.display=t==='payment'?'block':'none';document.getElementById('wa-custom').style.display=t==='custom'?'block':'none';document.getElementById('wa-prev').style.display='none';
-}
-function refWARecip(){
-if(!people.length){document.getElementById('wa-recip').innerHTML='<div class="es" style="text-align:left;padding:4px">Pehle People add karo</div>';return;}
-var html='';
-for(var i=0;i<people.length;i++){
-var p=people[i];
-html+='<label style="display:flex;align-items:center;gap:5px;padding:5px11px;border:1.5pxsolidvar(--bd);border-radius:20px;cursor:pointer;font-size:12px;font-weight:500"><input type="checkbox" style="width:auto;padding:0" value="'+p.id+'" onchange="togWA(\''+p.id+'\')"> '+p.name+' <span style="font-size:10px;color:var(--tx2)">('+p.role+')</span></label>';
-}
-document.getElementById('wa-recip').innerHTML=html;
-}
-function togWA(id){var idx=waSel.indexOf(id);if(idx>=0)waSel.splice(idx,1);else waSel.push(id);}
-function prevWA(){
-var msg='';var today=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
-if(curWATab==='daily'){
-msg='BS Infra -- Daily Report\n'+today+'\n=================\nDept: '+document.getElementById('wa-dept').value+'\nLocation: '+(document.getElementById('wa-loc').value||'--')+'\nTeam: '+(document.getElementById('wa-team').value||'--')+'\nPresent: '+(document.getElementById('wa-prs').value||'--')+'\n\nUpdate: '+(document.getElementById('wa-upd').value||'--')+'\n-- BS Infra';
-} else if(curWATab==='shortage'){
-msg='BS Infra -- Shortage Alert\n'+today+'\n=================\nMaterial: '+(document.getElementById('wa-sm').value||'--')+'\nRequired: '+(document.getElementById('wa-sr').value||'--')+' | Available: '+(document.getElementById('wa-sa').value||'--')+'\nStatus: '+document.getElementById('wa-su').value+'\n\nJaldi arrange karein!\n-- BS Infra';
-} else if(curWATab==='payment'){
-var cId=document.getElementById('wa-pc').value;var clName='Client';for(var i=0;i<people.length;i++)if(people[i].id===cId){clName=people[i].name;break;}
-msg='BS Infra -- Payment Reminder\n'+today+'\n=================\nDear '+clName+',\nInvoice: '+(document.getElementById('wa-pi').value||'--')+'\nAmount Due: '+inr(document.getElementById('wa-pa').value)+'\nDue Date: '+fd(document.getElementById('wa-pd').value)+'\n\nKripya payment karein.\n-- BS Infra';
-} else {
-msg='BS Infra -- '+document.getElementById('wa-ct').value+'\n'+today+'\n=================\n'+(document.getElementById('wa-cm').value||'--')+'\n-- BS Infra';
-}
-document.getElementById('wa-msg').textContent=msg;document.getElementById('wa-prev').style.display='block';var sel=waSel.length>0?people.filter(function(p){return waSel.indexOf(p.id)>=0;}):people;var html='';
-for(var i=0;i<sel.length;i++){
-var p=sel[i];
-html+='<a href="https://wa.me/'+p.mobile+'?text='+encodeURIComponent(msg)+'" target="_blank" style="text-decoration:none"><button class="bwa" style="margin:0"><i class="ti ti-brand-whatsapp"></i> '+p.name+' ko bhejo ('+p.role+')</button></a>';
-}
-document.getElementById('wa-links').innerHTML=html||'<div class="es">Koi recipient nahi</div>';
-}
-var supTabs=document.getElementById('sup-dt');var supTabHtml='';
-for(var i=0;i<DEPTS.length;i++) supTabHtml+='<button class="dtb'+(i===0?' act':'')+'" onclick="swSD('+i+',this)">'+DEPTS[i]+'</button>';
-supTabs.innerHTML=supTabHtml;
-function swSD(i,btn){
-curDept=i;var bs=document.querySelectorAll('#sup-dt .dtb');for(var j=0;j<bs.length;j++)bs[j].classList.remove('act');btn.classList.add('act');var r=supR[i]||{};document.getElementById('s-p').value=r.p||'';document.getElementById('s-a').value=r.a||'';document.getElementById('s-h').value=r.h||'';document.getElementById('sa-p').textContent=r.p||0;document.getElementById('sa-a').textContent=r.a||0;document.getElementById('sa-h').textContent=r.h||0;document.getElementById('s-name').value=r.name||'';document.getElementById('s-date').value=r.date||tv();document.getElementById('s-td').value=r.td||'';document.getElementById('s-work-date').value=r.workDate||tv();document.getElementById('s-work-loc').value=r.workLoc||'';document.getElementById('s-tt-done').value=r.ttDone||'';document.getElementById('s-tt-unit').value=r.ttUnit||'Meter';document.getElementById('s-tt-total').value=r.ttTotal||'';document.getElementById('s-pr-loc').value=r.prLoc||'';document.getElementById('s-pr-type').value=r.prType||'-- Select --';document.getElementById('s-pr').value=r.pr||'';document.getElementById('s-tm-loc').value=r.tmLoc||'';document.getElementById('s-tm-qty').value=r.tmQty||'';document.getElementById('s-tm').value=r.tm||'';
-}
-function updA(){document.getElementById('sa-p').textContent=Number(document.getElementById('s-p').value)||0;document.getElementById('sa-a').textContent=Number(document.getElementById('s-a').value)||0;document.getElementById('sa-h').textContent=Number(document.getElementById('s-h').value)||0;}
-function subSup(){
-supR[curDept]={
-p:Number(document.getElementById('s-p').value)||0,
-a:Number(document.getElementById('s-a').value)||0,
-h:Number(document.getElementById('s-h').value)||0,
-name:document.getElementById('s-name').value,
-date:document.getElementById('s-date').value,
-td:Number(document.getElementById('s-td').value)||0,
-workDate:document.getElementById('s-work-date').value,
-workLoc:document.getElementById('s-work-loc').value,
-ttDone:document.getElementById('s-tt-done').value,
-ttUnit:document.getElementById('s-tt-unit').value,
-ttTotal:document.getElementById('s-tt-total').value,
-prLoc:document.getElementById('s-pr-loc').value,
-prType:document.getElementById('s-pr-type').value,
-pr:document.getElementById('s-pr').value,
-tmLoc:document.getElementById('s-tm-loc').value,
-tmQty:document.getElementById('s-tm-qty').value,
-tm:document.getElementById('s-tm').value
-};
-toast(DEPTS[curDept]+' report submit ho gayi!');
-}
-function supWA(){
-var r=supR[curDept];if(!r){toast('Pehle submit karo!');return;}
-var boss=null;for(var i=0;i<people.length;i++)if(people[i].role==='boss'){boss=people[i];break;}
-if(!boss){toast('Boss directory mein add karo!');return;}
-var msg=DEPTS[curDept]+' -- Daily Report\n';
-msg+=fd(r.date)+'\n';
-msg+='========================\n';
-msg+='Supervisor: '+(r.name||'--')+'\n\n';
-msg+='ATTENDANCE:\n';
-msg+='Present: '+r.p+' | Absent: '+r.a+' | Half Day: '+r.h+'\n\n';
-msg+='AAJ KA KAAM:\n';
-msg+='Date: '+fd(r.workDate)+'\n';
-msg+='Location: '+(r.workLoc||'--')+'\n';
-msg+='Progress: '+r.td+'%\n\n';
-msg+='TOTAL PROGRESS:\n';
-if(r.ttDone&&r.ttTotal){
-msg+=r.ttDone+' '+r.ttUnit+' complete out of '+r.ttTotal+' '+r.ttUnit+'\n\n';
-} else {
-msg+='--\n\n';
-}
-if(r.pr){
-msg+='PROBLEMS:\n';
-msg+='Location: '+(r.prLoc||'--')+'\n';
-msg+='Type: '+(r.prType||'--')+'\n';
-msg+=r.pr+'\n\n';
-}
-if(r.tm){
-msg+='KAL KA PLAN:\n';
-msg+='Location: '+(r.tmLoc||'--')+'\n';
-if(r.tmQty) msg+='Target: '+r.tmQty+'\n';
-msg+=r.tm+'\n\n';
-}
-msg+='-- BS Infra Supervisor';document.getElementById('sup-wa-t').textContent=msg;document.getElementById('sup-wa-d').style.display='block';document.getElementById('sup-wa-l').href='https://wa.me/'+boss.mobile+'?text='+encodeURIComponent(msg);
-}
-function refBoss(){
-var tp=0,ta=0,alerts='';
-for(var i=0;i<DEPTS.length;i++){var r=supR[i];if(r){tp+=r.p;ta+=r.a;}}
-var todExp=0;var td=tv();
-for(var i=0;i<expenses.length;i++)if(expenses[i].date===td)todExp+=expenses[i].amt;var totOut=0;for(var i=0;i<payments.length;i++)totOut+=payments[i].out;document.getElementById('b-p').textContent=tp;document.getElementById('b-ord').textContent=orders.length;document.getElementById('b-exp').textContent=inr(todExp);document.getElementById('b-out').textContent=inr(totOut);var deptHtml='';
-for(var i=0;i<DEPTS.length;i++){
-var r=supR[i];var pct=r?r.td:0;
-if(r&&r.pr)alerts+='<div class="al al-am"><i class="ti ti-alert-circle"></i> '+DEPTS[i]+': '+r.pr+'</div>';var barColor=pct>=70?'var(--g)':(pct<30?'var(--r)':'var(--am)');
-deptHtml+='<div class="pbar"><span style="width:8px;height:8px;border-radius:50%;background:'+(r?'var(--g)':'#d1d5db')+';flex-shrink:0;display:inline-block"></span><span style="font-size:12px;font-weight:700;flex:00120px;white-space:nowrap">'+DEPTS[i]+'</span><div class="pbb"><div class="pbf" style="width:'+pct+'%;background:'+barColor+'"></div></div><span style="font-size:12px;font-weight:700;min-width:32px;text-align:right">'+pct+'%</span></div>';
-}
-document.getElementById('boss-dept').innerHTML=deptHtml;var storeKeys=Object.keys(store);
-for(var i=0;i<storeKeys.length;i++){var s=store[storeKeys[i]];var bal=s.total-s.dispatched;if(s.total>0&&bal/s.total<0.25)alerts+='<div class="al al-r"><i class="ti ti-package"></i> '+s.mat+' low stock -- '+bal+' '+s.unit+'!</div>';}
-var pendOrd=orders.filter(function(o){return o.status==='Pending';});
-if(pendOrd.length>0)alerts+='<div class="al al-am"><i class="ti ti-truck-delivery"></i> '+pendOrd.length+' orders pending delivery</div>';var delayedProj=projects.filter(function(p){return p.status==='Delayed';});
-for(var i=0;i<delayedProj.length;i++)alerts+='<div class="al al-r"><i class="ti ti-calendar"></i> Project delayed: '+delayedProj[i].name+'</div>';document.getElementById('boss-alerts').innerHTML=alerts||'<div class="es">Sab theek hai!</div>';var outPay=payments.filter(function(p){return p.out>0;});var payHtml='';for(var i=0;i<outPay.length;i++){var p=outPay[i];payHtml+='<tr><td>'+p.cName+'</td><td style="font-size:11px">'+(p.inv||'--')+'</td><td>'+inr(p.total)+'</td><td style="color:var(--g)">'+inr(p.recv)+'</td><td style="color:var(--r);font-weight:700">'+inr(p.out)+'</td></tr>';}
-document.getElementById('boss-pay-tb').innerHTML=payHtml||'<tr><td colspan="5" class="es">Koi outstanding nahi</td></tr>';var cats={};for(var i=0;i<expenses.length;i++){var c=expenses[i].cat;cats[c]=(cats[c]||0)+expenses[i].amt;}
-var catArr=Object.entries(cats).sort(function(a,b){return b[1]-a[1];});var totalExp=expenses.reduce(function(s,e){return s+e.amt;},0);var expHtml='';
-for(var i=0;i<catArr.length;i++){var pct=totalExp>0?Math.round(catArr[i][1]/totalExp*100):0;expHtml+='<div class="pbar"><span style="font-size:12px;flex:00150px;white-space:nowrap">'+catArr[i][0]+'</span><div class="pbb"><div class="pbf" style="width:'+pct+'%;background:var(--pu)"></div></div><span style="font-size:12px;font-weight:700;min-width:60px;text-align:right">'+inr(catArr[i][1])+'</span></div>';}
-document.getElementById('boss-exp-bk').innerHTML=expHtml||'<div class="es">Koi expense nahi</div>';
-}
-function bossWA(){
-var today=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});var tp=0,ta=0;for(var i=0;i<DEPTS.length;i++){var r=supR[i];if(r){tp+=r.p;ta+=r.a;}}
-var todExp=0;var td=tv();for(var i=0;i<expenses.length;i++)if(expenses[i].date===td)todExp+=expenses[i].amt;var totOut=0;for(var i=0;i<payments.length;i++)totOut+=payments[i].out;var deptLines='';for(var i=0;i<DEPTS.length;i++){
-var r=supR[i];
-if(r) deptLines+=DEPTS[i]+': '+r.td+'% aaj | '+(r.ttDone?r.ttDone+' '+r.ttUnit+' done':'--')+'\n';
-else deptLines+=DEPTS[i]+': No report\n';
-}
-var msg='BS Infra -- Daily Summary\n'+today+'\n========================\nPresent: '+tp+' | Absent: '+ta+'\nAaj Kharch: '+inr(todExp)+'\nOutstanding: '+inr(totOut)+'\nOrders: '+orders.length+'\n\nDept Progress:\n'+deptLines+'\n-- BS Infra Management';document.getElementById('boss-wa-t').textContent=msg;document.getElementById('boss-wa-d').style.display='block';var roles=['boss','site_incharge','site_engineer','supervisor'];var sups=people.filter(function(p){return roles.indexOf(p.role)>=0;});var html='';
-for(var i=0;i<sups.length;i++){
-html+='<a href="https://wa.me/'+sups[i].mobile+'?text='+encodeURIComponent(msg)+'" target="_blank" style="text-decoration:none"><button class="bwa" style="margin:0"><i class="ti ti-brand-whatsapp"></i> '+sups[i].name+' ko bhejo</button></a>';
-}
-document.getElementById('boss-wa-ls').innerHTML=html||'<div class="es">Koi supervisor nahi</div>';
-}// SUBCONTRACTOR MODULE
-function addSub(){
-var nm=document.getElementById('sc-name').value.trim();var mb=document.getElementById('sc-mobile').value.trim();
-if(!nm||!mb){toast('Naam aur mobile bharo!');return;}
-subcontractors.push({id:'SC-'+(subcontractors.length+1),name:nm,mobile:mb,email:document.getElementById('sc-email').value.trim(),gst:document.getElementById('sc-gst').value.trim(),type:document.getElementById('sc-type').value,dept:document.getElementById('sc-dept').value,addr:document.getElementById('sc-addr').value});document.getElementById('sc-name').value='';document.getElementById('sc-mobile').value='';document.getElementById('sc-email').value='';document.getElementById('sc-gst').value='';document.getElementById('sc-addr').value='';
-refSubDrop();fSub('subs',document.querySelector('#sec-sub .tbar .tb'));toast('Subcontractor registered: '+nm);
-}
-function refSubDrop(){
-var h='<option value="">-- Select --</option>';
-for(var i=0;i<subcontractors.length;i++) h+='<option value="'+subcontractors[i].id+'">'+subcontractors[i].name+'</option>';var els=['wo-sub','sp-sub'];
-for(var i=0;i<els.length;i++) document.getElementById(els[i]).innerHTML=h;
-}
-function calcWOAdv(){
-var amt=Number(document.getElementById('wo-amt').value)||0;var pct=Number(document.getElementById('wo-adv-pct').value)||0;document.getElementById('wo-adv-amt').value=inr(Math.round(amt*pct/100));
-}
-function addWO(){
-var sId=document.getElementById('wo-sub').value;var sc=null;for(var i=0;i<subcontractors.length;i++)if(subcontractors[i].id===sId){sc=subcontractors[i];break;}
-if(!sc){toast('Subcontractor select karo!');return;}
-var loc=document.getElementById('wo-loc').value;
-if(!loc){toast('Location/Project bharo!');return;}
-var amt=Number(document.getElementById('wo-amt').value)||0;var advPct=Number(document.getElementById('wo-adv-pct').value)||0;var advAmt=Math.round(amt*advPct/100);var wo={id:'WO-'+(workOrders.length+1),scId:sId,scName:sc.name,scMobile:sc.mobile,date:document.getElementById('wo-date').value,loc:loc,dept:document.getElementById('wo-dept').value,scope:document.getElementById('wo-scope').value,amt:amt,advPct:advPct,advAmt:advAmt,start:document.getElementById('wo-start').value,end:document.getElementById('wo-end').value,pct:0,status:'Active',paid:0};
-workOrders.push(wo);document.getElementById('wo-loc').value='';document.getElementById('wo-scope').value='';document.getElementById('wo-amt').value='';document.getElementById('wo-adv-pct').value='';document.getElementById('wo-adv-amt').value='';
-fSub('wos',document.querySelectorAll('#sec-sub .tbar .tb')[1]);toast('Work Order created: '+wo.id);
-}
-function sendWO(){
-var sId=document.getElementById('wo-sub').value;var sc=null;for(var i=0;i<subcontractors.length;i++)if(subcontractors[i].id===sId){sc=subcontractors[i];break;}
-if(!sc){toast('Subcontractor select karo!');return;}
-var loc=document.getElementById('wo-loc').value;var scope=document.getElementById('wo-scope').value;var amt=Number(document.getElementById('wo-amt').value)||0;var advPct=Number(document.getElementById('wo-adv-pct').value)||0;var advAmt=Math.round(amt*advPct/100);var woNo='WO-'+(workOrders.length+1);var msg='BS Infra -- WORK ORDER\n========================\nWO No: '+woNo+'\nDate: '+fd(document.getElementById('wo-date').value)+'\n========================\nSubcontractor: '+sc.name+'\nType: '+sc.type+'\n\nProject/Location: '+loc+'\nDepartment: '+document.getElementById('wo-dept').value+'\n\nScope of Work:\n'+scope+'\n\nContract Amount: '+inr(amt)+'\nAdvance: '+advPct+'% = '+inr(advAmt)+'\nStart: '+fd(document.getElementById('wo-start').value)+'\nCompletion: '+fd(document.getElementById('wo-end').value)+'\n\n========================\nTerms:\n- Retention: 10% of each bill\n- TDS: 2% deductible\n- Work as per BS Infra standards\n\nPlease confirm acceptance.\nBS Infra Construction';document.getElementById('wo-wa-t').textContent=msg;document.getElementById('wo-wa-d').style.display='block';document.getElementById('wo-wa-l').href='https://wa.me/'+sc.mobile+'?text='+encodeURIComponent(msg);
-}
-function loadWOs(){
-var sId=document.getElementById('sp-sub').value;var h='<option value="">-- Select WO --</option>';
-for(var i=0;i<workOrders.length;i++){
-if(workOrders[i].scId===sId) h+='<option value="'+workOrders[i].id+'">'+workOrders[i].id+' -- '+workOrders[i].loc+' ('+inr(workOrders[i].amt)+')</option>';
-}
-document.getElementById('sp-wo').innerHTML=h;
-}
-function calcSubPay(){
-var bill=Number(document.getElementById('sp-bill').value)||0;var ret=Number(document.getElementById('sp-ret').value)||0;var tds=Number(document.getElementById('sp-tds').value)||0;var advDed=Number(document.getElementById('sp-adv-ded').value)||0;var other=Number(document.getElementById('sp-other').value)||0;var retAmt=Math.round(bill*ret/100);var tdsAmt=Math.round(bill*tds/100);var net=bill-retAmt-tdsAmt-advDed-other;document.getElementById('sp-net').value=inr(Math.max(0,net));return {bill:bill,retAmt:retAmt,tdsAmt:tdsAmt,advDed:advDed,other:other,net:Math.max(0,net)};
-}
-function addSubPay(){
-var sId=document.getElementById('sp-sub').value;var sc=null;for(var i=0;i<subcontractors.length;i++)if(subcontractors[i].id===sId){sc=subcontractors[i];break;}
-if(!sc){toast('Subcontractor select karo!');return;}
-var woId=document.getElementById('sp-wo').value;var res=calcSubPay();
-if(!res.bill){toast('Bill amount bharo!');return;}
-subPayments.push({id:'SPY-'+(subPayments.length+1),scId:sId,scName:sc.name,scMobile:sc.mobile,woId:woId,bill:res.bill,retAmt:res.retAmt,tdsAmt:res.tdsAmt,advDed:res.advDed,other:res.other,net:res.net,mode:document.getElementById('sp-mode').value,date:document.getElementById('sp-date').value,note:document.getElementById('sp-note').value,ret:Number(document.getElementById('sp-ret').value)||0,tds:Number(document.getElementById('sp-tds').value)||0});var wo=null;for(var i=0;i<workOrders.length;i++)if(workOrders[i].id===woId){wo=workOrders[i];break;}
-if(wo)wo.paid=(wo.paid||0)+res.net;document.getElementById('sp-bill').value='';document.getElementById('sp-adv-ded').value='';document.getElementById('sp-other').value='';document.getElementById('sp-note').value='';document.getElementById('sp-net').value='';
-fSub('pays',document.querySelectorAll('#sec-sub .tbar .tb')[2]);toast('Payment record ho gaya!');
-}
-function subPayWA(){
-var sId=document.getElementById('sp-sub').value;var sc=null;for(var i=0;i<subcontractors.length;i++)if(subcontractors[i].id===sId){sc=subcontractors[i];break;}
-if(!sc){toast('Subcontractor select karo!');return;}
-var res=calcSubPay();var woId=document.getElementById('sp-wo').value;var note=document.getElementById('sp-note').value;var msg='BS Infra -- Payment Slip\n========================\nDate: '+fd(document.getElementById('sp-date').value)+'\nSubcontractor: '+sc.name+'\nWork Order: '+woId+'\n\nRunning Bill: '+inr(res.bill)+'\nRetention ('+document.getElementById('sp-ret').value+'%): -'+inr(res.retAmt)+'\nTDS ('+document.getElementById('sp-tds').value+'%): -'+inr(res.tdsAmt)+'\nAdvance Deduct: -'+inr(res.advDed)+'\nOther Deduction: -'+inr(res.other)+'\n\nNet Payable: '+inr(res.net)+'\nMode: '+document.getElementById('sp-mode').value+(note?'\nNote: '+note:'')+'\n\n========================\nBS Infra Construction';document.getElementById('sp-wa-t').textContent=msg;document.getElementById('sp-wa-d').style.display='block';document.getElementById('sp-wa-l').href='https://wa.me/'+sc.mobile+'?text='+encodeURIComponent(msg);
-}
-function fSub(tab,btn){
-if(btn){var bs=document.querySelectorAll('#sec-sub .tbar .tb');for(var i=0;i<bs.length;i++)bs[i].classList.remove('act');btn.classList.add('act');}
-var html='';
-if(tab==='subs'){
-if(!subcontractors.length){document.getElementById('sub-list-content').innerHTML='<div class="es">Koi subcontractor registered nahi</div>';return;}
-html='<div class="tw"><table><thead><tr><th>ID</th><th>Name</th><th>Type</th><th>Dept</th><th>Mobile</th><th>GST</th><th>WOs</th><th>Action</th></tr></thead><tbody>';
-for(var i=0;i<subcontractors.length;i++){
-var sc=subcontractors[i];var woCount=workOrders.filter(function(w){return w.scId===sc.id;}).length;
-html+='<tr><td><span class="bdg bg-b">'+sc.id+'</span></td><td style="font-weight:600">'+sc.name+'</td><td style="font-size:11px">'+sc.type+'</td><td style="font-size:11px">'+sc.dept+'</td><td style="font-size:11px">'+sc.mobile+'</td><td style="font-size:11px">'+(sc.gst||'--')+'</td><td><span class="bdg bg-pu">'+woCount+' WOs</span></td>';
-html+='<td><button class="bsm bw-btn" onclick="window.open(\'https://wa.me/'+sc.mobile+'\',\'_blank\')"><i class="ti ti-brand-whatsapp"></i></button></td></tr>';
-}
-html+='</tbody></table></div>';
-} else if(tab==='wos'){
-if(!workOrders.length){document.getElementById('sub-list-content').innerHTML='<div class="es">Koi work order nahi</div>';return;}
-html='<div class="tw"><table><thead><tr><th>WO No</th><th>Subcontractor</th><th>Location</th><th>Dept</th><th>Amount</th><th>Advance</th><th>Paid</th><th>Status</th><th>Progress</th></tr></thead><tbody>';
-for(var i=0;i<workOrders.length;i++){
-var wo=workOrders[i];var remaining=wo.amt-(wo.paid||0);var barColor=wo.pct>=100?'var(--g)':(wo.status==='Delayed'?'var(--r)':'var(--b)');
-html+='<tr>';
-html+='<td><span class="bdg bg-am">'+wo.id+'</span></td>';
-html+='<td style="font-weight:600">'+wo.scName+'</td>';
-html+='<td style="font-size:11px">'+wo.loc+'</td>';
-html+='<td style="font-size:11px">'+wo.dept+'</td>';
-html+='<td style="font-weight:600">'+inr(wo.amt)+'</td>';
-html+='<td style="color:var(--am)">'+inr(wo.advAmt)+'</td>';
-html+='<td style="color:var(--g);font-weight:600">'+inr(wo.paid||0)+'</td>';
-html+='<td><span class="bdg bg-b">'+wo.status+'</span></td>';
-html+='<td style="min-width:100px"><div style="display:flex;align-items:center;gap:5px"><div class="pbb" style="flex:1"><div class="pbf" style="width:'+wo.pct+'%;background:'+barColor+'"></div></div><span style="font-size:11px;font-weight:700">'+wo.pct+'%</span></div>';
-html+='<button class="bsm bb-btn" style="margin-top:3px;font-size:10px" onclick="updWOPct(\''+wo.id+'\')">Update</button></td></tr>';
-}
-html+='</tbody></table></div>';
-} else if(tab==='pays'){
-if(!subPayments.length){document.getElementById('sub-list-content').innerHTML='<div class="es">Koi payment record nahi</div>';return;}
-var totBill=0,totNet=0,totRet=0,totTds=0;
-for(var i=0;i<subPayments.length;i++){totBill+=subPayments[i].bill;totNet+=subPayments[i].net;totRet+=subPayments[i].retAmt;totTds+=subPayments[i].tdsAmt;}
-html='<div class="mrow">';
-html+='<div class="met"><div class="mv" style="color:var(--b)">'+inr(totBill)+'</div><div class="ml">Total Bills</div></div>';
-html+='<div class="met"><div class="mv" style="color:var(--g)">'+inr(totNet)+'</div><div class="ml">Net Paid</div></div>';
-html+='<div class="met"><div class="mv" style="color:var(--am)">'+inr(totRet)+'</div><div class="ml">Retention</div></div>';
-html+='<div class="met"><div class="mv" style="color:var(--r)">'+inr(totTds)+'</div><div class="ml">TDS</div></div></div>';
-html+='<div class="tw"><table><thead><tr><th>ID</th><th>Subcontractor</th><th>WO</th><th>Bill</th><th>Retention</th><th>TDS</th><th>Net Paid</th><th>Mode</th><th>Date</th><th>Slip</th></tr></thead><tbody>';
-for(var i=subPayments.length-1;i>=0;i--){
-var sp=subPayments[i];
-html+='<tr><td><span class="bdg bg-pu">'+sp.id+'</span></td><td>'+sp.scName+'</td><td style="font-size:11px">'+sp.woId+'</td><td>'+inr(sp.bill)+'</td><td style="color:var(--am)">'+inr(sp.retAmt)+'</td><td style="color:var(--r)">'+inr(sp.tdsAmt)+'</td><td style="font-weight:700;color:var(--g)">'+inr(sp.net)+'</td><td><span class="bdg bg-gray" style="font-size:10px">'+sp.mode+'</span></td><td style="font-size:11px">'+fd(sp.date)+'</td>';
-html+='<td><button class="bsm bw-btn" onclick="subSlipWA(\''+sp.id+'\')"><i class="ti ti-brand-whatsapp"></i></button></td></tr>';
-}
-html+='</tbody></table></div>';
-}
-document.getElementById('sub-list-content').innerHTML=html;
-}
-function updWOPct(id){
-var wo=null;for(var i=0;i<workOrders.length;i++)if(workOrders[i].id===id){wo=workOrders[i];break;}if(!wo)return;var pct=prompt('Work Order '+id+' ka progress % enter karo (0-100):');if(pct===null)return;
-wo.pct=Math.min(100,Math.max(0,Number(pct)||0));
-wo.status=wo.pct>=100?'Completed':(wo.end&&wo.end<tv()?'Delayed':'Active');
-fSub('wos',null);toast('Progress updated: '+wo.pct+'%');
-}
-function subSlipWA(id){
-var sp=null;for(var i=0;i<subPayments.length;i++)if(subPayments[i].id===id){sp=subPayments[i];break;}if(!sp)return;var msg='BS Infra -- Payment Slip\n========================\n'+sp.id+'\nDate: '+fd(sp.date)+'\nSubcontractor: '+sp.scName+'\nWork Order: '+sp.woId+'\n\nRunning Bill: '+inr(sp.bill)+'\nRetention ('+sp.ret+'%): -'+inr(sp.retAmt)+'\nTDS ('+sp.tds+'%): -'+inr(sp.tdsAmt)+'\nAdvance Deduct: -'+inr(sp.advDed)+'\nOther: -'+inr(sp.other)+'\n\nNet Paid: '+inr(sp.net)+'\nMode: '+sp.mode+(sp.note?'\nNote: '+sp.note:'')+'\n\n-- BS Infra Construction';
-window.open('https://wa.me/'+sp.scMobile+'?text='+encodeURIComponent(msg),'_blank');
-}
-// ============================================
-// DATA SAVE / LOAD — LocalStorage
-// ============================================
-var SAVE_KEY = 'bsinfra_data_v5';var DB_NAME = 'BSInfraDB';var idb = null;var lastSaveTime = null;var unsavedChanges = false;
-function initIDB(callback){
-try{
-var req=indexedDB.open(DB_NAME,1);
-req.onupgradeneeded=function(e){var db=e.target.result;if(!db.objectStoreNames.contains('appdata'))db.createObjectStore('appdata',{keyPath:'key'});};
-req.onsuccess=function(e){idb=e.target.result;if(callback)callback();};
-req.onerror=function(){idb=null;if(callback)callback();};
-}catch(e){idb=null;if(callback)callback();}
-}
-function idbSave(data){
-if(!idb)return;
-try{var tx=idb.transaction('appdata','readwrite');tx.objectStore('appdata').put({key:'main',data:data,savedAt:new Date().toISOString()});}catch(e){}
-}
-function idbLoad(callback){
-if(!idb){callback(null);return;}
-try{var tx=idb.transaction('appdata','readonly');var req=tx.objectStore('appdata').get('main');req.onsuccess=function(){callback(req.result||null);};req.onerror=function(){callback(null);};}catch(e){callback(null);}
-}
-function applyData(data){
-if(!data)return;
-if(data.people)people=data.people;if(data.orders)orders=data.orders;if(data.store)store=data.store;
-if(data.dispatches)dispatches=data.dispatches;if(data.supR)supR=data.supR;if(data.salRecs)salRecs=data.salRecs;
-if(data.expenses)expenses=data.expenses;if(data.projects)projects=data.projects;if(data.vehicles)vehicles=data.vehicles;
-if(data.vLogs)vLogs=data.vLogs;if(data.payments)payments=data.payments;if(data.movements)movements=data.movements;
-if(data.subcontractors)subcontractors=data.subcontractors;if(data.workOrders)workOrders=data.workOrders;if(data.subPayments)subPayments=data.subPayments;
-if(data.runBills)runBills=data.runBills;
-if(data.labourWorkers)labourWorkers=data.labourWorkers;if(data.labourAtt)labourAtt=data.labourAtt;if(data.checklists)checklists=data.checklists;
-}
-function saveData(){
-try{
-var data={people:people,orders:orders,store:store,dispatches:dispatches,supR:supR,salRecs:salRecs,expenses:expenses,projects:projects,vehicles:vehicles,vLogs:vLogs,payments:payments,movements:movements,subcontractors:subcontractors,workOrders:workOrders,subPayments:subPayments,runBills:runBills,labourWorkers:labourWorkers,labourAtt:labourAtt,checklists:checklists,savedAt:new Date().toISOString(),version:'v5'};
-localStorage.setItem(SAVE_KEY,JSON.stringify(data));
-idbSave(data);
-lastSaveTime=new Date();
-unsavedChanges=false;var el=document.getElementById('save-indicator');
-if(el)el.textContent='Saved at '+lastSaveTime.toLocaleTimeString('en-IN');return true;
-}catch(e){return false;}
-}
-function loadData(){
-try{var raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;applyData(JSON.parse(raw));return JSON.parse(raw).savedAt||true;}catch(e){return false;}
-}
-function exportBackup(){
-try{
-var data={people:people,orders:orders,store:store,dispatches:dispatches,supR:supR,salRecs:salRecs,expenses:expenses,projects:projects,vehicles:vehicles,vLogs:vLogs,payments:payments,movements:movements,subcontractors:subcontractors,workOrders:workOrders,subPayments:subPayments,runBills:runBills,labourWorkers:labourWorkers,labourAtt:labourAtt,checklists:checklists,exportedAt:new Date().toISOString(),version:'v5'};var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);var d=new Date();a.download='BSInfra_Backup_'+d.toISOString().split('T')[0]+'_'+d.getHours()+'h'+d.getMinutes()+'m.json';
-a.click();toast('Backup download ho gaya!');
-}catch(e){toast('Backup failed!');}
-}
-function importBackup(){
-var inp=document.createElement('input');inp.type='file';inp.accept='.json';
-inp.onchange=function(e){
-var file=e.target.files[0];if(!file)return;var reader=new FileReader();
-reader.onload=function(ev){
-try{
-var data=JSON.parse(ev.target.result);
-if(!data.version){toast('Invalid backup file!');return;}
-if(!confirm('Import karoge? Current data replace ho jaayega!'))return;
-applyData(data);saveData();
-toast('Data import ho gaya! Page refresh hoga...');
-setTimeout(function(){location.reload();},1500);
-}catch(e){toast('Import failed!');}
-};
-reader.readAsText(file);
-};
-inp.click();
-}
-function clearAllData(){
-if(!confirm('Sab data delete karna chahte ho?'))return;
-if(!confirm('Final confirm — permanently delete hoga!'))return;
-localStorage.removeItem(SAVE_KEY);
-if(idb){try{idb.transaction('appdata','readwrite').objectStore('appdata').clear();}catch(e){}}
-location.reload();
-}
-function getDataSize(){var raw=localStorage.getItem(SAVE_KEY);if(!raw)return '0 KB';return (raw.length/1024).toFixed(1)+' KB';}
-function showSaveToast(msg){var t=document.getElementById('save-indicator');if(t){t.textContent=msg;t.style.opacity='1';}}
-function autoSave(){unsavedChanges=true;saveData();}
-window.addEventListener('load',function(){
-initIDB(function(){
-idbLoad(function(idbResult){
-var lsRaw=localStorage.getItem(SAVE_KEY);var useIDB=false;
-if(idbResult&&idbResult.data){
-if(!lsRaw){useIDB=true;}
-else{try{var lsData=JSON.parse(lsRaw);if(new Date(idbResult.savedAt||0)>new Date(lsData.savedAt||0))useIDB=true;}catch(e){}}
-}
-if(useIDB){applyData(idbResult.data);showSaveToast('Data load ho gaya (IndexedDB)!');}
-else{var loaded=loadData();if(loaded){var d=new Date(loaded);showSaveToast('Data load ho gaya! Saved: '+d.toLocaleString('en-IN'));}}
-});
-});
-setInterval(function(){saveData();},180000);var exp=new Date();exp.setMonth(exp.getMonth()+1);var adEl=document.getElementById('adm-exp');if(adEl)adEl.value=exp.toISOString().split('T')[0];var td=new Date().toISOString().split('T')[0];var tm=td.slice(0,7);var fields={  's-date':td,'s-work-date':td,'cl-date':td,'mr-month':tm,'la-month':tm,'rb-date':td,'hist-from':new Date(Date.now()-7*86400000).toISOString().split('T')[0],'hist-to':td};
-for(var id in fields){var el=document.getElementById(id);if(el)el.value=fields[id];}
-});
-window.addEventListener('beforeunload',function(){saveData();});
-// ============================================
-// ROUND 1 NEW FEATURES JS
-// ============================================
-runBills=[], labourWorkers=[], labourAtt=[], checklists=[];
-// ---- REPORT HISTORY ----
-// Override subSup to also save to history
-var _baseSubSup=subSup;
-function subSup(){
-_baseSubSup();var r=supR[curDept];
-if(r){
-reportHistory.unshift({dept:DEPTS[curDept],date:r.date||tv(),data:r});
-if(reportHistory.length>200) reportHistory=reportHistory.slice(0,200);
-saveData();
-}
-}
-// ---- SEARCH ----
-var var_b='#185FA5';
-// ---- RUNNING BILL ----
-function calcRB(){
-var contract=Number(document.getElementById('rb-contract').value)||0;var pct=Number(document.getElementById('rb-pct').value)||0;var prev=Number(document.getElementById('rb-prev').value)||0;var ret=Number(document.getElementById('rb-ret').value)||0;var billAmt=Math.round(contract*pct/100);var thisBill=billAmt-prev;var retAmt=Math.round(thisBill*ret/100);var net=thisBill-retAmt;document.getElementById('rb-bill-amt').value=inr(billAmt);document.getElementById('rb-net').value=inr(Math.max(0,net));
-return{contract:contract,pct:pct,billAmt:billAmt,prev:prev,thisBill:thisBill,ret:ret,retAmt:retAmt,net:Math.max(0,net)};
-}
-function genRunBill(){
-var cId=document.getElementById('rb-cl').value;var cl=null;for(var i=0;i<people.length;i++)if(people[i].id===cId){cl=people[i];break;}
-if(!cl)cl={name:'Client',mobile:'',email:''};var r=calcRB();var rbNo='RB-'+(runBills.length+1);var proj=document.getElementById('rb-proj').value||'Work';var period=document.getElementById('rb-period').value||'--';var remark=document.getElementById('rb-remark').value;var boxHtml='<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;padding-bottom:14px;border-bottom:2pxsolid#eee">';
-boxHtml+='<div><div style="font-size:22px;font-weight:900;color:var(--b)">RUNNING BILL</div>';
-boxHtml+='<div style="font-size:11px;color:#6b7280">No: '+rbNo+' | Date: '+fd(document.getElementById('rb-date').value)+'</div></div>';
-boxHtml+='<div style="text-align:right"><div style="font-size:16px;font-weight:800">BS Infra</div><div style="font-size:11px;color:#6b7280">Infrastructure Construction</div></div></div>';
-boxHtml+='<div style="display:grid;grid-template-columns:1fr1fr;gap:12px;margin-bottom:14px">';
-boxHtml+='<div><div style="font-size:10px;font-weight:700;color:#6b7280;text-transform:uppercase;margin-bottom:3px">Client</div><div style="font-size:13px;font-weight:700">'+cl.name+'</div></div>';
-boxHtml+='<div><div style="font-size:10px;font-weight:700;color:#6b7280;text-transform:uppercase;margin-bottom:3px">Project</div><div style="font-size:12px;font-weight:600">'+proj+'</div><div style="font-size:11px;color:#6b7280">'+period+'</div></div></div>';
-boxHtml+='<table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px">';
-boxHtml+='<thead><tr><th style="text-align:left;padding:8px;border-bottom:2pxsolid#eee;color:#6b7280;font-size:11px">Description</th><th style="text-align:right;padding:8px;border-bottom:2pxsolid#eee;color:#6b7280;font-size:11px">Amount</th></tr></thead><tbody>';
-boxHtml+='<tr><td style="padding:8px;border-bottom:1pxsolid#f5f5f5">Contract Value</td><td style="padding:8px;text-align:right;border-bottom:1pxsolid#f5f5f5">'+inr(r.contract)+'</td></tr>';
-boxHtml+='<tr><td style="padding:8px;border-bottom:1pxsolid#f5f5f5">Work Done ('+r.pct+'%)</td><td style="padding:8px;text-align:right;border-bottom:1pxsolid#f5f5f5">'+inr(r.billAmt)+'</td></tr>';
-boxHtml+='<tr><td style="padding:8px;border-bottom:1pxsolid#f5f5f5">Less: Previous Bill</td><td style="padding:8px;text-align:right;border-bottom:1pxsolid#f5f5f5">-'+inr(r.prev)+'</td></tr>';
-boxHtml+='<tr><td style="padding:8px;border-bottom:1pxsolid#f5f5f5">This Bill Amount</td><td style="padding:8px;text-align:right;border-bottom:1pxsolid#f5f5f5;font-weight:700">'+inr(r.thisBill)+'</td></tr>';
-boxHtml+='<tr><td style="padding:8px;border-bottom:1pxsolid#f5f5f5">Less: Retention ('+r.ret+'%)</td><td style="padding:8px;text-align:right;border-bottom:1pxsolid#f5f5f5;color:var(--r)">-'+inr(r.retAmt)+'</td></tr>';
-boxHtml+='</tbody></table>';
-boxHtml+='<div style="border-top:2pxsolid#eee;padding-top:10px;text-align:right">';
-boxHtml+='<div style="font-size:20px;font-weight:800;color:var(--g)">Net Payable: '+inr(r.net)+'</div></div>';
-if(remark) boxHtml+='<div style="margin-top:10px;font-size:12px;color:#6b7280">Remarks: '+remark+'</div>';
-boxHtml+='<div style="margin-top:12px;padding-top:10px;border-top:1pxsolid#f5f5f5;font-size:11px;color:#9ca3af">Payment within 15 days. — BS Infra Construction</div>';var box=document.getElementById('rb-box');
-box.innerHTML=boxHtml;
-box.dataset.cm=cl.mobile;box.dataset.no=rbNo;box.dataset.net=r.net;box.dataset.cl=cl.name;box.dataset.proj=proj;document.getElementById('rb-preview').style.display='block';
-runBills.unshift({id:rbNo,clName:cl.name,proj:proj,period:period,pct:r.pct,net:r.net,date:document.getElementById('rb-date').value});
-refRunBillList();saveData();toast('Running Bill generated!');
-}
-function rbWA(){
-var b=document.getElementById('rb-box');
-if(!b.dataset.cm){toast('Client mobile nahi hai!');return;}
-var msg='BS Infra -- Running Bill\n'+b.dataset.no+'\n=================\nClient: '+b.dataset.cl+'\nProject: '+b.dataset.proj+'\n\nNet Payable: '+inr(b.dataset.net)+'\n\nKripya 15 din mein payment karein.\n-- BS Infra';
-window.open('https://wa.me/'+b.dataset.cm+'?text='+encodeURIComponent(msg),'_blank');
-}
-function rbPrint(){
-var box=document.getElementById('rb-box');var w=window.open('','_blank');
-w.document.write('<html><head><title>Running Bill</title><style>body{font-family:Segoe UI,sans-serif;padding:30px;max-width:700px;margin:0 auto}@media print{button{display:none}}</style></head><body>');
-w.document.write(box.innerHTML);
-w.document.write('<br><button onclick="window.print()">Print</button></body></html>');
-w.document.close();
-}
-function refRunBillList(){
-if(!runBills.length){document.getElementById('rb-list').innerHTML='<div class="es">Koi running bill nahi</div>';return;}
-var html='<div class="tw"><table><thead><tr><th>No</th><th>Client</th><th>Project</th><th>%Done</th><th>Net Payable</th><th>Date</th></tr></thead><tbody>';
-for(var i=0;i<runBills.length;i++){
-var r=runBills[i];
-html+='<tr><td><span class="bdg bg-b">'+r.id+'</span></td><td>'+r.clName+'</td><td style="font-size:11px">'+r.proj+'</td><td>'+r.pct+'%</td><td style="font-weight:700;color:var(--g)">'+inr(r.net)+'</td><td style="font-size:11px">'+fd(r.date)+'</td></tr>';
-}
-html+='</tbody></table></div>';document.getElementById('rb-list').innerHTML=html;
-}
-// ---- LABOUR REGISTER ----
-function addLabour(){
-var nm=document.getElementById('lr-name').value.trim();
-if(!nm){toast('Worker naam bharo!');return;}
-var w={id:'LW-'+(labourWorkers.length+1),name:nm,fname:document.getElementById('lr-fname').value,mobile:document.getElementById('lr-mobile').value,trade:document.getElementById('lr-trade').value,wage:Number(document.getElementById('lr-wage').value)||0,join:document.getElementById('lr-join').value,dept:document.getElementById('lr-dept').value};
-labourWorkers.push(w);
-refLabourWorkerDrop();refLabourList();saveData();toast('Worker added: '+nm);document.getElementById('lr-name').value='';document.getElementById('lr-fname').value='';document.getElementById('lr-mobile').value='';document.getElementById('lr-wage').value='';
-}
-function refLabourWorkerDrop(){
-var h='<option value="">-- Select Worker --</option>';
-for(var i=0;i<labourWorkers.length;i++) h+='<option value="'+labourWorkers[i].id+'">'+labourWorkers[i].name+' ('+labourWorkers[i].trade+')</option>';document.getElementById('la-worker').innerHTML=h;
-}
-function calcLabourPay(){
-var wId=document.getElementById('la-worker').value;var w=null;for(var i=0;i<labourWorkers.length;i++)if(labourWorkers[i].id===wId){w=labourWorkers[i];break;}
-if(!w){document.getElementById('la-net').value='';return;}
-var days=Number(document.getElementById('la-days').value)||0;var ot=Number(document.getElementById('la-ot').value)||0;var adv=Number(document.getElementById('la-adv').value)||0;var net=Math.round((days*w.wage)+(ot*w.wage*1.5)-adv);document.getElementById('la-net').value=inr(Math.max(0,net));
-return{w:w,days:days,ot:ot,adv:adv,net:Math.max(0,net)};
-}
-function addLabourAtt(){
-var wId=document.getElementById('la-worker').value;var w=null;for(var i=0;i<labourWorkers.length;i++)if(labourWorkers[i].id===wId){w=labourWorkers[i];break;}
-if(!w){toast('Worker select karo!');return;}
-var r=calcLabourPay();
-labourAtt.push({wId:wId,wName:w.name,wMobile:w.mobile,trade:w.trade,dept:w.dept,wage:w.wage,month:document.getElementById('la-month').value,days:r.days,ot:r.ot,adv:r.adv,net:r.net});
-refLabourList();saveData();toast('Attendance saved!');
-}
-function labourSlipWA(){
-var wId=document.getElementById('la-worker').value;var w=null;for(var i=0;i<labourWorkers.length;i++)if(labourWorkers[i].id===wId){w=labourWorkers[i];break;}
-if(!w||!w.mobile){toast('Worker select karo aur mobile add karo!');return;}
-var r=calcLabourPay();var month=document.getElementById('la-month').value;var msg='BS Infra -- Wage Slip\n=================\nName: '+w.name+'\nTrade: '+w.trade+'\nMonth: '+month+'\n\nDays: '+r.days+(r.ot>0?' +'+r.ot+' OT':'')+'\nWage/Day: '+inr(w.wage)+'\nAdvance: '+inr(r.adv)+'\n\nNet Wages: '+inr(r.net)+'\n\n-- BS Infra Construction';
-window.open('https://wa.me/'+w.mobile+'?text='+encodeURIComponent(msg),'_blank');
-}
-function refLabourList(){
-var month=document.getElementById('mr-month').value;var dept=document.getElementById('mr-dept').value;var workers=dept?labourWorkers.filter(function(w){return w.dept===dept;}):labourWorkers;
-if(!workers.length){document.getElementById('labour-list').innerHTML='<div class="es">Koi worker nahi</div>';return;}
-var html='<div class="tw"><table><thead><tr><th>ID</th><th>Name</th><th>Father</th><th>Trade</th><th>Dept</th><th>Wage/Day</th><th>Join Date</th><th>Att</th><th>Net</th></tr></thead><tbody>';
-for(var i=0;i<workers.length;i++){
-var w=workers[i];var att=null;
-for(var j=0;j<labourAtt.length;j++){if(labourAtt[j].wId===w.id&&(!month||labourAtt[j].month===month)){att=labourAtt[j];break;}}
-html+='<tr><td><span class="bdg bg-am" style="font-size:10px">'+w.id+'</span></td><td style="font-weight:600">'+w.name+'</td><td style="font-size:11px">'+w.fname+'</td><td style="font-size:11px">'+w.trade+'</td><td style="font-size:11px">'+w.dept+'</td><td>'+inr(w.wage)+'</td><td style="font-size:11px">'+fd(w.join)+'</td>';
-html+='<td style="font-size:11px">'+(att?att.days+'d':'--')+'</td>';
-html+='<td style="font-weight:700;color:var(--g)">'+(att?inr(att.net):'--')+'</td></tr>';
-}
-html+='</tbody></table></div>';document.getElementById('labour-list').innerHTML=html;
-}
-function printLabour(){
-var box=document.getElementById('labour-list');var w=window.open('','_blank');var month=document.getElementById('mr-month').value||'--';
-w.document.write('<html><head><title>Muster Roll - '+month+'</title><style>body{font-family:Segoe UI,sans-serif;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:6px;font-size:12px}th{background:#f0f0f0;font-weight:700}h2{text-align:center}@media print{button{display:none}}</style></head><body>');
-w.document.write('<h2>BS Infra — Muster Roll</h2><p>Month: '+month+'</p>');
-w.document.write(box.innerHTML);
-w.document.write('<br><button onclick="window.print()">Print</button></body></html>');
-w.document.close();
-}
-// ---- MATERIAL RECONCILIATION ----
-function refMatRecon(){
-var dept=document.getElementById('mr-recon-dept').value;var statusF=document.getElementById('mr-status').value;var keys=Object.keys(store);var totOrd=0,totRec=0,totDisp=0,totBal=0;var rows='';
-for(var i=0;i<keys.length;i++){
-var s=store[keys[i]];
-if(dept && s.dept!==dept) continue;var bal=s.total-s.dispatched;var pct=s.total>0?bal/s.total:0;var status=bal===0?'out':(pct<0.25?'low':'ok');
-if(statusF && status!==statusF) continue;
-// Count pending orders for this material
-var pendOrd=0;
-for(var j=0;j<orders.length;j++){if(orders[j].mat===s.mat&&orders[j].dept===s.dept&&orders[j].status==='Pending')pendOrd+=orders[j].qty;}
-var cls=status==='ok'?'bg-g':(status==='low'?'bg-am':'bg-r');var stLbl=status==='ok'?'OK':(status==='low'?'Low':'Out');
-totOrd+=pendOrd;totRec+=s.total;totDisp+=s.dispatched;totBal+=bal;
-rows+='<tr><td style="font-weight:600">'+s.mat+'</td><td style="font-size:11px">'+s.dept+'</td>';
-rows+='<td style="color:var(--b);font-weight:600">'+(pendOrd>0?pendOrd+' '+s.unit:'--')+'</td>';
-rows+='<td style="color:var(--g);font-weight:600">'+s.total+' '+s.unit+'</td>';
-rows+='<td style="color:var(--am);font-weight:600">'+s.dispatched+' '+s.unit+'</td>';
-rows+='<td style="font-weight:700;color:'+(bal<5?'var(--r)':'var(--tx)')+'">'+bal+' '+s.unit+'</td>';
-rows+='<td>'+(pendOrd>0?'<span class="bdg bg-am">'+pendOrd+' pending</span>':'--')+'</td>';
-rows+='<td><span class="bdg '+cls+'">'+stLbl+'</span></td></tr>';
-}
-document.getElementById('rc-ordered').textContent=totOrd;document.getElementById('rc-received').textContent=totRec;document.getElementById('rc-used').textContent=totDisp;document.getElementById('rc-balance').textContent=totBal;document.getElementById('recon-tb').innerHTML=rows||'<tr><td colspan="8" class="es">Koi data nahi</td></tr>';
-}
-function printRecon(){
-var box=document.getElementById('recon-tb').closest('table');var w=window.open('','_blank');
-w.document.write('<html><head><title>Material Reconciliation</title><style>body{font-family:Segoe UI,sans-serif;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:6px;font-size:12px}th{background:#f0f0f0;font-weight:700}h2{text-align:center}@media print{button{display:none}}</style></head><body>');
-w.document.write('<h2>BS Infra — Material Reconciliation</h2>');
-w.document.write('<table>'+box.innerHTML+'</table>');
-w.document.write('<br><button onclick="window.print()">Print</button></body></html>');
-w.document.close();
-}
-// ---- SAFETY CHECKLIST ----
-var PPE_ITEMS=['Hard Hat / Helmet sabke paas hai','Safety Shoes pehenre hain','Safety Belt / Harness available hai','High Visibility Jacket hai','Gloves available hain','Eye Protection (Goggles) hai','Ear Protection (Earmuffs) hai'];var SITE_ITEMS=['Site boundary marking ho gayi hai','Warning signs/boards lage hain','First Aid Box available hai','Fire Extinguisher site pe hai','Excavation proper shoring ki gayi hai','Electrical cables properly insulated hain','Machinery guards lage hain','Emergency exit clear hai'];
-function refChecklist(){
-var ppeHtml='';
-for(var i=0;i<PPE_ITEMS.length;i++){
-ppeHtml+='<div style="display:flex;align-items:center;gap:10px;padding:10px12px;background:#f8f9fa;border-radius:8px">';
-ppeHtml+='<input type="checkbox" id="ppe-'+i+'" style="width:18px;height:18px;cursor:pointer;accent-color:var(--g)">';
-ppeHtml+='<label for="ppe-'+i+'" style="font-size:13px;cursor:pointer;flex:1">'+PPE_ITEMS[i]+'</label>';
-ppeHtml+='<select id="ppe-s-'+i+'" style="padding:4px8px;border:1pxsolidvar(--bd);border-radius:6px;font-size:11px;color:var(--tx)">';
-ppeHtml+='<option value="ok">OK</option><option value="partial">Partial</option><option value="na">N/A</option></select></div>';
-}
-document.getElementById('checklist-items').innerHTML=ppeHtml;var siteHtml='';
-for(var i=0;i<SITE_ITEMS.length;i++){
-siteHtml+='<div style="display:flex;align-items:center;gap:10px;padding:10px12px;background:#f8f9fa;border-radius:8px">';
-siteHtml+='<input type="checkbox" id="site-'+i+'" style="width:18px;height:18px;cursor:pointer;accent-color:var(--g)">';
-siteHtml+='<label for="site-'+i+'" style="font-size:13px;cursor:pointer;flex:1">'+SITE_ITEMS[i]+'</label>';
-siteHtml+='<select id="site-s-'+i+'" style="padding:4px8px;border:1pxsolidvar(--bd);border-radius:6px;font-size:11px;color:var(--tx)">';
-siteHtml+='<option value="ok">OK</option><option value="partial">Partial</option><option value="na">N/A</option></select></div>';
-}
-document.getElementById('checklist-site').innerHTML=siteHtml;
-renderChecklistHistory();
-}
-function saveChecklist(){
-var site=document.getElementById('cl-site').value;var sup=document.getElementById('cl-sup').value;
-if(!site||!sup){toast('Site aur Supervisor naam bharo!');return;}
-var ppeResults=[];var okCount=0;
-for(var i=0;i<PPE_ITEMS.length;i++){
-var checked=document.getElementById('ppe-'+i).checked;var status=document.getElementById('ppe-s-'+i).value;
-if(checked) okCount++;
-ppeResults.push({item:PPE_ITEMS[i],checked:checked,status:status});
-}
-var siteResults=[];
-for(var i=0;i<SITE_ITEMS.length;i++){
-var checked=document.getElementById('site-'+i).checked;var status=document.getElementById('site-s-'+i).value;
-if(checked) okCount++;
-siteResults.push({item:SITE_ITEMS[i],checked:checked,status:status});
-}
-var total=PPE_ITEMS.length+SITE_ITEMS.length;var score=Math.round(okCount/total*100);
-checklists.unshift({id:'CL-'+(checklists.length+1),site:site,sup:sup,date:document.getElementById('cl-date').value,remarks:document.getElementById('cl-remarks').value,ppe:ppeResults,siteItems:siteResults,score:score,okCount:okCount,total:total});
-if(checklists.length>100) checklists=checklists.slice(0,100);
-saveData();renderChecklistHistory();toast('Checklist submitted! Score: '+score+'%');
-}
-function renderChecklistHistory(){
-if(!checklists.length){document.getElementById('checklist-history').innerHTML='<div class="es">Koi checklist nahi</div>';return;}
-var html='';
-for(var i=0;i<checklists.length;i++){
-var cl=checklists[i];var clr=cl.score>=80?'var(--g)':(cl.score>=50?'var(--am)':'var(--r)');
-html+='<div style="border:1pxsolidvar(--bd);border-radius:10px;padding:12px;margin-bottom:8px">';
-html+='<div style="display:flex;justify-content:space-between;margin-bottom:6px">';
-html+='<div style="font-size:13px;font-weight:700">'+cl.site+'</div>';
-html+='<span class="bdg bg-b" style="font-size:10px">'+fd(cl.date)+'</span></div>';
-html+='<div style="font-size:12px;color:var(--tx2)">Supervisor: '+cl.sup+'</div>';
-html+='<div style="display:flex;align-items:center;gap:8px;margin-top:8px">';
-html+='<div class="pbb" style="flex:1"><div class="pbf" style="width:'+cl.score+'%;background:'+clr+'"></div></div>';
-html+='<span style="font-size:13px;font-weight:700;color:'+clr+'">'+cl.score+'%</span>';
-html+='<span style="font-size:11px;color:var(--tx2)">('+cl.okCount+'/'+cl.total+')</span></div>';
-if(cl.remarks) html+='<div style="font-size:12px;color:var(--tx2);margin-top:6px">'+cl.remarks+'</div>';
-html+='</div>';
-}
-document.getElementById('checklist-history').innerHTML=html;
-}
-function checklistWA(){
-if(!checklists.length){toast('Pehle checklist submit karo!');return;}
-var cl=checklists[0];var boss=null;for(var i=0;i<people.length;i++)if(people[i].role==='boss'){boss=people[i];break;}
-if(!boss){toast('Boss directory mein add karo!');return;}
-var msg='BS Infra -- Safety Checklist\n'+fd(cl.date)+'\n=================\nSite: '+cl.site+'\nSupervisor: '+cl.sup+'\n\nSafety Score: '+cl.score+'% ('+cl.okCount+'/'+cl.total+')\n';var failed=[];
-for(var i=0;i<cl.ppe.length;i++) if(!cl.ppe[i].checked) failed.push(cl.ppe[i].item);
-for(var i=0;i<cl.siteItems.length;i++) if(!cl.siteItems[i].checked) failed.push(cl.siteItems[i].item);
-if(failed.length>0) msg+='\nMissing Items:\n'+failed.slice(0,5).join('\n');
-if(cl.remarks) msg+='\n\nRemarks: '+cl.remarks;
-msg+='\n\n-- BS Infra Safety System';
-window.open('https://wa.me/'+boss.mobile+'?text='+encodeURIComponent(msg),'_blank');
-}
-// Update saveData and loadData to include new arrays
-var _baseSaveData=saveData;
-// ============================================
-// END ROUND 1 FEATURES
-// ============================================</script></body></html>
+
+function doLogin(e) {
+  e.preventDefault();
+  var user = document.getElementById('login-user').value.trim().toLowerCase();
+  var pass = document.getElementById('login-pass').value;
+  
+  if (USERS[user] && USERS[user].pass === pass) {
+    enterApp(user);
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+    setTimeout(function() { document.getElementById('login-error').style.display = 'none'; }, 3000);
+  }
+}
+
+function quickLogin(role) {
+  document.getElementById('login-user').value = role;
+  document.getElementById('login-pass').value = USERS[role].pass;
+  enterApp(role);
+}
+
+function enterApp(user) {
+  sessionStorage.setItem('bs_user', user);
+  sessionStorage.setItem('bs_role', USERS[user].role);
+  document.getElementById('login-page').style.opacity = '0';
+  setTimeout(function() {
+    document.getElementById('login-page').style.display = 'none';
+    document.getElementById('app-container').classList.add('visible');
+  }, 400);
+}
+
+// Check if already logged in
+if (sessionStorage.getItem('bs_user')) {
+  document.getElementById('login-page').style.display = 'none';
+  document.getElementById('app-container').classList.add('visible');
+}
+</script>
+</body>
+</html>

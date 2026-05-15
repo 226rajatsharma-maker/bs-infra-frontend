@@ -1,0 +1,290 @@
+/* BS Infra Professional Upgrade CSS */
+/* Add this via <link> or paste into the existing <style> */
+
+/* Better font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  background: #f8fafc !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Login overlay */
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s, visibility 0.5s;
+}
+.login-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.login-box {
+  background: #fff;
+  border-radius: 20px;
+  padding: 48px 40px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+  text-align: center;
+}
+.login-logo {
+  width: 72px;
+  height: 72px;
+  background: linear-gradient(135deg, #1D9E75, #185FA5);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 32px;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(29,158,117,0.3);
+}
+.login-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 4px;
+  letter-spacing: -0.5px;
+}
+.login-sub {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 32px;
+}
+.login-input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: inherit;
+  margin-bottom: 14px;
+  transition: border 0.2s;
+  background: #f8fafc;
+}
+.login-input:focus {
+  outline: none;
+  border-color: #1D9E75;
+  background: #fff;
+}
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #1D9E75, #185FA5);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 16px rgba(29,158,117,0.3);
+}
+.login-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(29,158,117,0.4);
+}
+.login-btn:active {
+  transform: translateY(0);
+}
+.login-error {
+  color: #ef4444;
+  font-size: 13px;
+  margin-top: 12px;
+  display: none;
+}
+
+/* Header upgrade */
+.hdr {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+  padding: 16px 24px !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15) !important;
+}
+
+/* Navigation upgrade */
+.nav-wrap {
+  background: #fff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04) !important;
+}
+.nb {
+  padding: 8px 16px !important;
+  border: 1.5px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  transition: all 0.2s !important;
+}
+.nb:hover {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+}
+.nb.act {
+  background: linear-gradient(135deg, #1D9E75, #185FA5) !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 12px rgba(29,158,117,0.3) !important;
+}
+
+/* Content area */
+.content {
+  max-width: 900px !important;
+  padding: 24px !important;
+}
+
+/* Cards upgrade */
+.card {
+  border-radius: 16px !important;
+  padding: 24px !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04) !important;
+  margin-bottom: 16px !important;
+}
+
+/* Section banners */
+.sec-banner {
+  border-radius: 16px !important;
+  padding: 24px !important;
+  margin-bottom: 20px !important;
+}
+.banner-title {
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.3px;
+}
+.banner-sub {
+  font-size: 13px !important;
+  opacity: 0.9 !important;
+}
+.banner-icon {
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 14px !important;
+  font-size: 26px !important;
+}
+
+/* Form inputs */
+.fg label {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #475569 !important;
+  letter-spacing: 0.02em !important;
+}
+.fg input, .fg select, .fg textarea {
+  padding: 10px 14px !important;
+  border: 1.5px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+  background: #f8fafc !important;
+  transition: all 0.2s !important;
+}
+.fg input:focus, .fg select:focus, .fg textarea:focus {
+  border-color: #1D9E75 !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 3px rgba(29,158,117,0.1) !important;
+}
+
+/* Buttons */
+.bg {
+  padding: 12px 20px !important;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  background: linear-gradient(135deg, #1D9E75, #16a085) !important;
+  box-shadow: 0 4px 12px rgba(29,158,117,0.25) !important;
+  transition: all 0.2s !important;
+}
+.bg:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(29,158,117,0.35) !important;
+}
+
+/* Tables */
+th {
+  font-size: 12px !important;
+  padding: 12px !important;
+  background: #f8fafc !important;
+  color: #475569 !important;
+  border-bottom: 2px solid #e2e8f0 !important;
+}
+td {
+  padding: 12px !important;
+  font-size: 13px !important;
+}
+tr:hover td {
+  background: #f1f5f9 !important;
+}
+
+/* Metrics cards */
+.met {
+  border-radius: 12px !important;
+  padding: 16px !important;
+  border: 1px solid #e2e8f0 !important;
+  background: #fff !important;
+}
+.mv {
+  font-size: 24px !important;
+  font-weight: 800 !important;
+}
+.ml {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #64748b !important;
+}
+
+/* Badges */
+.bdg {
+  padding: 4px 10px !important;
+  border-radius: 6px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+/* Filter tabs */
+.tb {
+  padding: 6px 14px !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+.tb.act {
+  background: #0f172a !important;
+  color: #fff !important;
+  border-color: #0f172a !important;
+}
+
+/* Toast */
+.toast {
+  border-radius: 12px !important;
+  padding: 14px 28px !important;
+  font-size: 14px !important;
+  background: #0f172a !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2) !important;
+}
+
+/* WhatsApp button */
+.bwa {
+  border-radius: 10px !important;
+  font-size: 14px !important;
+  padding: 12px !important;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .login-box {
+    margin: 16px;
+    padding: 32px 24px;
+  }
+  .content {
+    padding: 12px !important;
+  }
+}
